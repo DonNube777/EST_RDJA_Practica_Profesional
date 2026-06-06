@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard FCPN - Informática | Análisis de Flujos Estudiantiles</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg2: #111827;
+    --bg3: #1a2235;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #e8edf5;
+    --text2: #8a9ab8;
+    --text3: #5a6a84;
+    --accent: #4f8ef7;
+    --accent2: #7c5af7;
+    --green: #2dd4a0;
+    --red: #f75a5a;
+    --amber: #f7b945;
+    --teal: #2dd4d4;
+    --purple: #a56af7;
+    --card-r: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0a0e1a 0%, #111827 50%, #0d1a2e 100%);
+    border-bottom: 1px solid var(--border2);
+    padding: 3.5rem 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(79,142,247,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 30%;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(124,90,247,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .header-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(79,142,247,0.12);
+    border: 1px solid rgba(79,142,247,0.25);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 1.25rem;
+  }
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    background: linear-gradient(135deg, #e8edf5 0%, #8a9ab8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.75rem;
+  }
+  .header-sub {
+    font-size: 0.95rem;
+    color: var(--text2);
+    font-weight: 300;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+  .header-stats {
+    display: flex;
+    gap: 0;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    justify-content: center;
+  }
+  .hstat {
+    text-align: center;
+    padding: 0 2rem;
+    border-right: 1px solid var(--border);
+  }
+  .hstat:last-child { border-right: none; }
+  .hstat-n {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .hstat-l { font-size: 11px; color: var(--text3); margin-top: 5px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* NAV */
+  .nav {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 3rem;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-btn {
+    background: none;
+    border: none;
+    color: var(--text3);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 1rem 1.2rem;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    letter-spacing: 0.01em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-btn:hover { color: var(--text2); }
+  .nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* MAIN */
+  .main { padding: 2rem 3rem; max-width: 1400px; margin: 0 auto; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* SECTION HEADER */
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+  .section-desc { font-size: 13px; color: var(--text3); margin-bottom: 1.5rem; }
+
+  /* GRID */
+  .grid { display: grid; gap: 1rem; }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .g4 { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+
+  /* CARDS */
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--card-r);
+    padding: 1.25rem;
+  }
+  .card-title {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.75rem;
+  }
+  .metric-big {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .metric-sub { font-size: 12px; color: var(--text3); margin-top: 6px; }
+  .up { color: var(--green); }
+  .down { color: var(--red); }
+  .neutral { color: var(--amber); }
+
+  /* CHART CARDS */
+  .chart-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--card-r);
+    padding: 1.25rem;
+  }
+  .chart-card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+  .chart-card-sub {
+    font-size: 11px;
+    color: var(--text3);
+    margin-bottom: 1rem;
+  }
+  .chart-wrap { position: relative; width: 100%; }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 11px;
+    color: var(--text2);
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* TABLE */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table th {
+    text-align: left;
+    padding: 8px 12px;
+    color: var(--text3);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--border);
+  }
+  .data-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text2);
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .td-main { color: var(--text) !important; font-weight: 500; }
+
+  /* BADGE */
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .badge-green { background: rgba(45,212,160,0.12); color: var(--green); }
+  .badge-red { background: rgba(247,90,90,0.12); color: var(--red); }
+  .badge-amber { background: rgba(247,185,69,0.12); color: var(--amber); }
+  .badge-blue { background: rgba(79,142,247,0.12); color: var(--accent); }
+  .badge-purple { background: rgba(165,106,247,0.12); color: var(--purple); }
+
+  /* PROGRESS BAR */
+  .progress-wrap { margin-bottom: 10px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--text2); margin-bottom: 5px; }
+  .progress-bar-bg { background: rgba(255,255,255,0.06); border-radius: 100px; height: 6px; }
+  .progress-bar { height: 6px; border-radius: 100px; transition: width 0.8s ease; }
+
+  /* METHOD SELECTOR */
+  .method-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .method-tab {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+  }
+  .method-tab:hover { border-color: var(--border2); }
+  .method-tab.active {
+    background: rgba(79,142,247,0.1);
+    border-color: rgba(79,142,247,0.4);
+  }
+  .method-tab-name { font-size: 13px; font-weight: 500; color: var(--text); display: flex; align-items: center; gap: 6px; }
+  .method-tab-desc { font-size: 11px; color: var(--text3); margin-top: 3px; }
+  .method-tab.active .method-tab-name { color: var(--accent); }
+
+  /* INFO BOX */
+  .info-box {
+    background: rgba(79,142,247,0.06);
+    border: 1px solid rgba(79,142,247,0.2);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+  .info-box strong { color: var(--accent); font-weight: 500; }
+
+  /* HIGHLIGHT ROW */
+  .highlight-row { background: rgba(79,142,247,0.04); }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 4rem;
+    border-top: 1px solid var(--border);
+    background: var(--bg2);
+  }
+  .footer-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 3rem 3rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .footer-brand-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  .footer-brand-sub {
+    font-size: 12px;
+    color: var(--text3);
+    line-height: 1.7;
+    max-width: 320px;
+  }
+  .footer-creadores-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .footer-creadores-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .footer-person {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .footer-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+    letter-spacing: 0.02em;
+  }
+  .footer-person-name {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.3;
+  }
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding: 1rem 3rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text3);
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .footer-bottom-left { display: flex; align-items: center; gap: 6px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .header { padding: 2rem 1.5rem; }
+    .main { padding: 1rem 1rem; }
+    .nav { padding: 0 1rem; }
+    .footer-inner { grid-template-columns: 1fr; gap: 2rem; padding: 2rem 1.5rem 1.5rem; }
+    .footer-bottom { padding: 1rem 1.5rem; }
+    .hstat { padding: 0 1rem; }
+  }
+
+  .tag {
+    display: inline-block;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+    color: var(--text3);
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="header-badge"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;flex-shrink:0"></span> FCPN &middot; Carrera de Informática &middot; La Paz</div>
+      <h1>Flujos Estudiantiles<br>&amp; Proyecciones</h1>
+      <p class="header-sub">Análisis histórico 1992–2026 con proyecciones al 2031. Plan antiguo vs. plan nuevo.</p>
+    </div>
+  </div>
+  <div class="header-stats">
+    <div class="hstat"><div class="hstat-n">5,099</div><div class="hstat-l">Matriculados 2023</div></div>
+    <div class="hstat"><div class="hstat-n">35 años</div><div class="hstat-l">de datos históricos</div></div>
+    <div class="hstat"><div class="hstat-n">2 planes</div><div class="hstat-l">Antiguo vs. nuevo</div></div>
+    <div class="hstat"><div class="hstat-n">5 años</div><div class="hstat-l">de proyección</div></div>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showSection('overview')">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    Panorama General
+  </button>
+  <button class="nav-btn" onclick="showSection('planes')">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+    Planes de Estudio
+  </button>
+  <button class="nav-btn" onclick="showSection('perfil')">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    Perfil Estudiantil
+  </button>
+  <button class="nav-btn" onclick="showSection('proyecciones')">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><circle cx="12" cy="12" r="4"/></svg>
+    Proyecciones 2031
+  </button>
+</nav>
+
+<main class="main">
+
+<!-- ======================== SECTION: OVERVIEW ======================== -->
+<section id="s-overview" class="section active">
+  <p class="section-title">Panorama General</p>
+  <p class="section-desc">Evolución histórica de matriculados, estudiantes nuevos y distribución por género desde 1992.</p>
+
+  <div class="grid g4" style="margin-bottom:1rem;">
+    <div class="card">
+      <div class="card-title">Matriculados 2024 (proyectado)</div>
+      <div class="metric-big up">5,503</div>
+      <div class="metric-sub up">▲ +7.9% respecto a 2023</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Estudiantes Nuevos 2024</div>
+      <div class="metric-big neutral">853</div>
+      <div class="metric-sub up">▲ +31% respecto a 2023</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Proporción Masculino</div>
+      <div class="metric-big" style="color:var(--accent)">75.4%</div>
+      <div class="metric-sub">Femenino: 24.6% (2023)</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Crecimiento 1992–2023</div>
+      <div class="metric-big up">+126%</div>
+      <div class="metric-sub">De 2,261 a 5,099 estudiantes</div>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-bottom:1rem;">
+    <div class="chart-card">
+      <div class="chart-card-title">Evolución de matriculados</div>
+      <div class="chart-card-sub">Total de estudiantes inscritos por año, 1992–2026</div>
+      <div class="legend">
+        <div class="legend-item"><span class="legend-dot" style="background:#4f8ef7"></span>Matriculados</div>
+        <div class="legend-item"><span class="legend-dot" style="background:rgba(79,142,247,0.25)"></span>Proyección</div>
+      </div>
+      <div class="chart-wrap" style="height:260px"><canvas id="cMatriculados" role="img" aria-label="Matriculados históricos y proyectados">Evolución de matriculados de 1992 a 2026.</canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-title">Estudiantes nuevos por año</div>
+      <div class="chart-card-sub">Ingresos anuales a la carrera</div>
+      <div class="legend">
+        <div class="legend-item"><span class="legend-dot" style="background:#7c5af7"></span>Nuevos inscritos</div>
+        <div class="legend-item"><span class="legend-dot" style="background:rgba(124,90,247,0.25)"></span>Proyección</div>
+      </div>
+      <div class="chart-wrap" style="height:260px"><canvas id="cNuevos" role="img" aria-label="Estudiantes nuevos por año">Ingresos anuales de estudiantes nuevos.</canvas></div>
+    </div>
+  </div>
+
+  <div class="chart-card" style="margin-bottom:1rem;">
+    <div class="chart-card-title">Distribución por género</div>
+    <div class="chart-card-sub">Evolución histórica de matrícula masculina vs. femenina</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-dot" style="background:#4f8ef7"></span>Masculino</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#f75a8e"></span>Femenino</div>
+    </div>
+    <div class="chart-wrap" style="height:260px"><canvas id="cGenero" role="img" aria-label="Distribución por género">Masculino vs Femenino histórico.</canvas></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="chart-card">
+      <div class="chart-card-title">Distribución por edad (2023)</div>
+      <div class="chart-card-sub">Rango etario de la población estudiantil</div>
+      <div class="chart-wrap" style="height:250px"><canvas id="cEdad" role="img" aria-label="Distribución por edad 2023">Rango etario de estudiantes en 2023.</canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-title">Estado civil de estudiantes</div>
+      <div class="chart-card-sub">Tendencia histórica por categoría</div>
+      <div class="legend">
+        <div class="legend-item"><span class="legend-dot" style="background:#4f8ef7"></span>Soltero</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#f7b945"></span>Casado</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#f75a5a"></span>Otros</div>
+      </div>
+      <div class="chart-wrap" style="height:250px"><canvas id="cEstCivil" role="img" aria-label="Estado civil de estudiantes">Estado civil histórico.</canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== SECTION: PLANES ======================== -->
+<section id="s-planes" class="section">
+  <p class="section-title">Comparativa: Plan Antiguo vs. Plan Nuevo</p>
+  <p class="section-desc">Rendimiento académico semestral. El plan antiguo cubre 2020-S1 a 2023-S1. El plan nuevo desde 2023-S2.</p>
+
+  <div class="grid g4" style="margin-bottom:1rem;">
+    <div class="card">
+      <div class="card-title">Tasa de aprobación — plan antiguo</div>
+      <div class="metric-big down">33.4%</div>
+      <div class="metric-sub">Global 2020–2023</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Tasa de aprobación — plan nuevo</div>
+      <div class="metric-big up">39.2%</div>
+      <div class="metric-sub">Global 2023–2025 · <span class="up">▲ +5.8 pp</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Tasa de abandono — plan antiguo</div>
+      <div class="metric-big down">43.2%</div>
+      <div class="metric-sub">Pico: 48.4% en 2022-S2</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Tasa de abandono — plan nuevo</div>
+      <div class="metric-big neutral">36.3%</div>
+      <div class="metric-sub">Mejorando <span class="up">▼ -6.9 pp</span></div>
+    </div>
+  </div>
+
+  <div class="chart-card" style="margin-bottom:1rem;">
+    <div class="chart-card-title">Tasas de aprobación, reprobación y abandono — semestral</div>
+    <div class="chart-card-sub">Comparativa plan antiguo (fondo oscuro) vs. plan nuevo (borde azul). La línea vertical separa ambos planes.</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-dot" style="background:#2dd4a0"></span>Aprobados</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#f7b945"></span>Reprobados</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#f75a5a"></span>Abandonos</div>
+    </div>
+    <div class="chart-wrap" style="height:300px"><canvas id="cPlanes" role="img" aria-label="Tasas semestrales plan antiguo vs nuevo">Aprobados, reprobados y abandonos por semestre.</canvas></div>
+  </div>
+
+  <div class="grid g2" style="margin-bottom:1rem;">
+    <div class="chart-card">
+      <div class="chart-card-title">Total inscritos por semestre</div>
+      <div class="chart-card-sub">Inscripciones totales a materias cada período</div>
+      <div class="legend">
+        <div class="legend-item"><span class="legend-dot" style="background:#4f8ef7"></span>Plan antiguo</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#a56af7"></span>Plan nuevo</div>
+      </div>
+      <div class="chart-wrap" style="height:250px"><canvas id="cInscritos" role="img" aria-label="Total inscritos por semestre">Total de inscripciones semestrales.</canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-title">Materias con mayor tasa de abandono</div>
+      <div class="chart-card-sub">Top 8 — Plan antiguo (2020–2023)</div>
+      <div class="chart-wrap" style="height:320px"><canvas id="cAbandonoMat" role="img" aria-label="Materias con más abandono">Top materias por tasa de abandono.</canvas></div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-card-title">Información del plan de estudios</div>
+    <div class="chart-card-sub">Datos estructurales de ambos planes</div>
+    <div class="grid g3" style="margin-top:0.5rem; gap:0.75rem;">
+      <div>
+        <div class="card-title" style="margin-bottom:0.5rem;">Plan Antiguo</div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Materias</span><span style="color:var(--text)">78</span></div>
+          <div class="progress-bar-bg"><div class="progress-bar" style="width:41.7%; background:var(--accent)"></div></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Docentes</span><span style="color:var(--text)">140</span></div>
+          <div class="progress-bar-bg"><div class="progress-bar" style="width:100%; background:var(--accent)"></div></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Semestres cubiertos</span><span style="color:var(--text)">7</span></div>
+          <div class="progress-bar-bg"><div class="progress-bar" style="width:58.3%; background:var(--accent)"></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="card-title" style="margin-bottom:0.5rem;">Plan Nuevo</div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Materias</span><span style="color:var(--text)">187</span></div>
+          <div class="progress-bar-bg"><div class="progress-bar" style="width:100%; background:var(--purple)"></div></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Docentes</span><span style="color:var(--text)">120</span></div>
+          <div class="progress-bar-bg"><div class="progress-bar" style="width:85.7%; background:var(--purple)"></div></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Semestres cubiertos</span><span style="color:var(--text)">5</span></div>
+          <div class="progress-bar-bg"><div class="progress-bar" style="width:41.7%; background:var(--purple)"></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="card-title" style="margin-bottom:0.5rem;">Mejora observada</div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Aprobación</span><span class="up">+5.8 pp</span></div>
+          <div class="progress-bar-bg"><div class="progress-bar" style="width:58%; background:var(--green)"></div></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Reducción abandono</span><span class="up">-6.9 pp</span></div>
+          <div class="progress-bar-bg"><div class="progress-bar" style="width:69%; background:var(--green)"></div></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Más materias (+140%)</span><span class="up">+109</span></div>
+          <div class="progress-bar-bg"><div class="progress-bar" style="width:100%; background:var(--green)"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== SECTION: PERFIL ======================== -->
+<section id="s-perfil" class="section">
+  <p class="section-title">Perfil del Estudiantado</p>
+  <p class="section-desc">Situación laboral, tipo de colegio de procedencia, tipo de vivienda y permanencia en la carrera.</p>
+
+  <div class="grid g2" style="margin-bottom:1rem;">
+    <div class="chart-card">
+      <div class="chart-card-title">Situación laboral</div>
+      <div class="chart-card-sub">Evolución: trabaja, no trabaja, eventual</div>
+      <div class="legend">
+        <div class="legend-item"><span class="legend-dot" style="background:#f7b945"></span>Trabaja</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#4f8ef7"></span>No trabaja</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#a56af7"></span>Eventual</div>
+      </div>
+      <div class="chart-wrap" style="height:260px"><canvas id="cTrabajo" role="img" aria-label="Situación laboral histórica">Trabaja, no trabaja, eventual.</canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-title">Tipo de colegio de procedencia</div>
+      <div class="chart-card-sub">Fiscal, particular y mixto</div>
+      <div class="legend">
+        <div class="legend-item"><span class="legend-dot" style="background:#4f8ef7"></span>Fiscal</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#f7b945"></span>Particular</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#2dd4a0"></span>Mixto</div>
+      </div>
+      <div class="chart-wrap" style="height:260px"><canvas id="cColegio" role="img" aria-label="Procedencia por tipo de colegio">Fiscal vs Particular vs Mixto.</canvas></div>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-bottom:1rem;">
+    <div class="chart-card">
+      <div class="chart-card-title">Tipo de vivienda</div>
+      <div class="chart-card-sub">Distribución histórica</div>
+      <div class="chart-wrap" style="height:280px"><canvas id="cVivienda" role="img" aria-label="Tipo de vivienda">Propia, alquilada, anticrético, prestada.</canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-title">Permanencia en la carrera (2023)</div>
+      <div class="chart-card-sub">¿Cuántos años llevan los estudiantes?</div>
+      <div class="chart-wrap" style="height:280px"><canvas id="cPermanencia" role="img" aria-label="Permanencia de estudiantes">Distribución por años en la carrera.</canvas></div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-card-title">Jornada laboral de estudiantes que trabajan</div>
+    <div class="chart-card-sub">Tiempo completo, medio tiempo, eventual y horario especial</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-dot" style="background:#f75a5a"></span>Tiempo completo</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#f7b945"></span>Medio tiempo</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#4f8ef7"></span>Eventual</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#2dd4a0"></span>Horario especial</div>
+    </div>
+    <div class="chart-wrap" style="height:260px"><canvas id="cJornada" role="img" aria-label="Jornada laboral de estudiantes">Distribución de jornada laboral.</canvas></div>
+  </div>
+</section>
+
+<!-- ======================== SECTION: PROYECCIONES ======================== -->
+<section id="s-proyecciones" class="section">
+  <p class="section-title">Proyecciones al 2031</p>
+  <p class="section-desc">Elige un método estadístico y visualiza cómo se espera que evolucionen los flujos estudiantiles.</p>
+
+  <div class="method-tabs" id="methodTabs">
+    <div class="method-tab active" onclick="selectMethod('lineal')" id="tab-lineal">
+      <div class="method-tab-name"><span class="method-num">01</span> Regresión Lineal</div>
+      <div class="method-tab-desc">Tendencia de línea recta. Sencillo y robusto.</div>
+    </div>
+    <div class="method-tab" onclick="selectMethod('poly')" id="tab-poly">
+      <div class="method-tab-name"><span class="method-num">02</span> Regresión Polinomial</div>
+      <div class="method-tab-desc">Captura curvaturas en la tendencia.</div>
+    </div>
+    <div class="method-tab" onclick="selectMethod('exp')" id="tab-exp">
+      <div class="method-tab-name"><span class="method-num">03</span> Crecimiento Exponencial</div>
+      <div class="method-tab-desc">Modela tasas de crecimiento compuesto.</div>
+    </div>
+    <div class="method-tab" onclick="selectMethod('media')" id="tab-media">
+      <div class="method-tab-name"><span class="method-num">04</span> Media Móvil</div>
+      <div class="method-tab-desc">Promedio ponderado de últimos períodos.</div>
+    </div>
+    <div class="method-tab" onclick="selectMethod('holt')" id="tab-holt">
+      <div class="method-tab-name"><span class="method-num">05</span> Suavizado Holt</div>
+      <div class="method-tab-desc">Doble suavizado exponencial con tendencia.</div>
+    </div>
+  </div>
+
+  <div id="method-info" class="info-box"></div>
+
+  <div class="chart-card" style="margin-bottom:1rem;">
+    <div class="chart-card-title">Proyección de matriculados 2027–2031</div>
+    <div class="chart-card-sub" id="proj-chart-sub">Usando el método seleccionado.</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-dot" style="background:#4f8ef7"></span>Datos históricos</div>
+      <div class="legend-item"><span class="legend-dot" style="background:rgba(79,142,247,0.3); border:1px dashed #4f8ef7"></span>Proyección 2027–2031</div>
+    </div>
+    <div class="chart-wrap" style="height:320px"><canvas id="cProyMatri" role="img" aria-label="Proyección de matriculados">Proyección de matriculados al 2031.</canvas></div>
+  </div>
+
+  <div class="grid g2" style="margin-bottom:1rem;">
+    <div class="chart-card">
+      <div class="chart-card-title">Proyección de nuevos ingresos</div>
+      <div class="chart-card-sub">Estudiantes nuevos esperados por año</div>
+      <div class="chart-wrap" style="height:250px"><canvas id="cProyNuevos" role="img" aria-label="Proyección de nuevos">Nuevos ingresos proyectados.</canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-title">Proyección por género</div>
+      <div class="chart-card-sub">Tendencia masculino y femenino</div>
+      <div class="legend">
+        <div class="legend-item"><span class="legend-dot" style="background:#4f8ef7"></span>Masculino</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#f75a8e"></span>Femenino</div>
+      </div>
+      <div class="chart-wrap" style="height:250px"><canvas id="cProyGenero" role="img" aria-label="Proyección por género">Proyección género al 2031.</canvas></div>
+    </div>
+  </div>
+
+  <!-- TABLA RESUMEN -->
+  <div class="chart-card">
+    <div class="chart-card-title">Tabla de valores proyectados</div>
+    <div class="chart-card-sub">Estimaciones anuales para matriculados y nuevos ingresos</div>
+    <div style="overflow-x:auto; margin-top:0.75rem;">
+      <table class="data-table" id="proj-table">
+        <thead>
+          <tr>
+            <th>Año</th>
+            <th>Matriculados</th>
+            <th>Crecimiento</th>
+            <th>Nuevos</th>
+            <th>Masc.</th>
+            <th>Fem.</th>
+            <th>Tipo</th>
+          </tr>
+        </thead>
+        <tbody id="proj-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-brand-name">Dashboard de Flujos Estudiantiles — FCPN</div>
+      <div class="footer-brand-sub">
+        Análisis estadístico de la Carrera de Informática, Universidad Mayor de San Andrés.<br>
+        Datos históricos 1992–2026 · Proyecciones al 2031 · La Paz, Bolivia.
+      </div>
+    </div>
+    <div>
+      <div class="footer-creadores-label">Elaborado por</div>
+      <div class="footer-person">
+        <div class="footer-avatar">RG</div>
+        <div class="footer-person-name">Rodrigo Joel Guachalla Aguirre</div>
+      </div>
+      <div class="footer-person">
+        <div class="footer-avatar">JQ</div>
+        <div class="footer-person-name">Jose Julian Quinteros Mollinedo</div>
+      </div>
+      <div class="footer-person">
+        <div class="footer-avatar">DC</div>
+        <div class="footer-person-name">Daphne Cuevas Alconini</div>
+      </div>
+      <div class="footer-person">
+        <div class="footer-avatar">AL</div>
+        <div class="footer-person-name">Alejandro Elias Laura Ruiz</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-left">
+      Estudiantes de la Carrera de Informática &mdash; FCPN &middot; UMSA
+    </div>
+    <div>2025 &ndash; 2026</div>
+  </div>
+</footer>
+
+<script>
+// ==============================
+// DATA
+// ==============================
+const historicYears = [1992, 1997, 2002, 2007, 2012, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
+const matriculados =  [2261, 2964, 3676, 3908, 3627, 3280, 3302, 3521, 3790, 4300, 4857, 5099, 5503, 6119, 6734];
+const nuevos =        [439,  511,  566,  341,  320,  321,  352,  502,  589,  808,  993,  651,  853,  775,  705];
+const masculino =     [1351, 1812, 2382, 2607, 2508, 2372, 2431, 2618, 2850, 3217, 3641, 3849, 4061, 4402, 4720];
+const femenino =      [903,  1152, 1294, 1301, 1119, 908,  871,  903,  940,  1083, 1216, 1250, 1295, 1400, 1494];
+
+const solidYears = [1992, 1997, 2002, 2007, 2012, 2017, 2018, 2019, 2020, 2021, 2022, 2023];
+const projYears  = [2024, 2025, 2026];
+const futureYears = [2027, 2028, 2029, 2030, 2031];
+const allProjYears = [...projYears, ...futureYears];
+
+// Plan data
+const planSemesters = ['2020-S1','2020-S2','2021-S1','2021-S2','2022-S1','2022-S2','2023-S1','2023-S2','2024-S1','2024-S2','2025-S1','2025-S2'];
+const aprPct = [51.4, 36.3, 34.1, 32.6, 30.0, 26.8, 32.3, 34.9, 37.2, 39.4, 40.3, 44.2];
+const repPct = [13.8, 24.5, 24.4, 24.5, 22.3, 24.8, 24.9, 24.3, 25.0, 26.5, 23.5, 22.5];
+const abanPct = [34.8, 39.2, 41.5, 43.0, 47.8, 48.4, 42.7, 40.7, 37.5, 33.9, 35.9, 33.3];
+const inscritosPlan = [9589,14695,17052,16705,18281,19116,18372, 16973,17722,17941,18008,17802];
+
+const topMaterias = ['Análisis Mat. I','Mat. Discreta I','Lab. Inf 111','Intro Informática','Física I','Álgebra Lineal','Org. Computadoras','Lab. Inf 121'];
+const topTasas = [54.9, 50.3, 62.7, 59.6, 55.5, 50.9, 43.4, 52.9];
+
+// Perfil
+const trabajoYears = [1992,1997,2002,2007,2012,2017,2018,2019,2020,2021,2022,2023];
+const trabaja = [624,631,735,1583,859,1100,1110,508,527,791,965,979];
+const noTrabaja = [1381,1898,2175,2245,1212,2180,2185,2331,2543,2700,2993,3210];
+const eventual = [230,355,640,0,0,0,0,675,715,809,899,910];
+
+const colegioYears = [1992,1997,2002,2007,2012,2017,2018,2019,2020,2021,2022,2023];
+const fiscal = [1215,1810,2354,2574,2481,2144,2127,2261,2403,2698,3078,3263];
+const particular = [1018,1123,1263,1267,1076,983,1001,1043,1116,1260,1365,1392];
+const mixto = [12,17,29,0,0,110,138,185,247,320,403,442];
+
+const viviendaYears = [1992,1997,2002,2007,2012,2017,2018,2019,2020,2021,2022,2023];
+const propia = [1124,1758,2188,2393,2405,2266,2234,2369,2491,2731,2972,3062];
+const alquilada = [308,374,372,377,388,378,388,417,466,577,678,721];
+const anticretico = [178,232,301,323,306,278,297,317,364,436,477,507];
+const prestada = [76,85,90,144,132,131,139,153,165,215,286,323];
+
+const permLabels = ['1 año','2 años','3 años','4 años','5-6','7-9','10-11','>11'];
+const permData2023 = [651,913,661,489,675,648,239,823];
+
+const jornadaYears = [1992,1997,2002,2007,2012,2017,2018,2019,2020,2021,2022,2023];
+const tiempoCompleto = [179,120,95,112,91,99,90,119,115,295,367,373];
+const medioTiempo = [370,433,588,0,0,88,120,165,200,325,425,447];
+const eventualJ = [0,0,0,887,421,658,659,675,715,809,899,910];
+const horario = [290,318,448,408,210,255,241,224,212,171,173,159];
+
+const estCivilYears = [1992,1997,2002,2007,2012,2017,2018,2019,2020,2021,2022,2023];
+const soltero = [2168,2871,3585,3721,3466,3184,3221,3441,3713,4208,4759,5003];
+const casado = [76,77,59,49,49,34,31,36,33,78,85,89];
+const otros = [17,16,32,138,112,62,50,44,44,14,13,7];
+
+const edadRangos = ['≤19','20-22','23-26','27-32','33-39','40-46','47-55','≥55'];
+const edadCants = [587,1374,1387,937,470,258,73,13];
+
+// ==============================
+// CHARTS
+// ==============================
+Chart.defaults.color = '#8a9ab8';
+Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+
+function makeLineChart(id, labels, datasets, extraOptions={}) {
+  const ctx = document.getElementById(id).getContext('2d');
+  return new Chart(ctx, {
+    type: 'line',
+    data: { labels, datasets },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { mode: 'index', intersect: false, backgroundColor:'#1a2235', titleColor:'#e8edf5', bodyColor:'#8a9ab8', borderColor:'rgba(255,255,255,0.1)', borderWidth:1 } },
+      scales: {
+        x: { grid: { color:'rgba(255,255,255,0.04)' }, ticks: { maxRotation: 45 } },
+        y: { grid: { color:'rgba(255,255,255,0.04)' }, beginAtZero: false }
+      },
+      ...extraOptions
+    }
+  });
+}
+
+// Matriculados
+makeLineChart('cMatriculados', historicYears,
+  [{
+    label: 'Matriculados',
+    data: matriculados,
+    borderColor: '#4f8ef7', backgroundColor: 'rgba(79,142,247,0.08)',
+    borderWidth: 2, pointRadius: 4, pointBackgroundColor: '#4f8ef7', fill: true, tension: 0.3,
+    segment: { borderColor: ctx => ctx.p0DataIndex >= 11 ? 'rgba(79,142,247,0.4)' : '#4f8ef7', borderDash: ctx => ctx.p0DataIndex >= 11 ? [5,4] : [] }
+  }]
+);
+
+// Nuevos
+makeLineChart('cNuevos', historicYears,
+  [{
+    label: 'Nuevos',
+    data: nuevos,
+    borderColor: '#7c5af7', backgroundColor: 'rgba(124,90,247,0.08)',
+    borderWidth: 2, pointRadius: 4, pointBackgroundColor: '#7c5af7', fill: true, tension: 0.3,
+    segment: { borderColor: ctx => ctx.p0DataIndex >= 11 ? 'rgba(124,90,247,0.4)' : '#7c5af7', borderDash: ctx => ctx.p0DataIndex >= 11 ? [5,4] : [] }
+  }]
+);
+
+// Género
+makeLineChart('cGenero', historicYears, [
+  { label:'Masculino', data:masculino, borderColor:'#4f8ef7', backgroundColor:'rgba(79,142,247,0.05)', borderWidth:2, pointRadius:3, fill:true, tension:0.3 },
+  { label:'Femenino', data:femenino, borderColor:'#f75a8e', backgroundColor:'rgba(247,90,142,0.05)', borderWidth:2, pointRadius:3, fill:true, tension:0.3 }
+]);
+
+// Estado civil
+makeLineChart('cEstCivil', estCivilYears, [
+  { label:'Soltero', data:soltero, borderColor:'#4f8ef7', backgroundColor:'transparent', borderWidth:2, pointRadius:3, tension:0.3 },
+  { label:'Casado', data:casado, borderColor:'#f7b945', backgroundColor:'transparent', borderWidth:2, pointRadius:3, tension:0.3 },
+  { label:'Otros', data:otros, borderColor:'#f75a5a', backgroundColor:'transparent', borderWidth:2, pointRadius:3, tension:0.3 }
+]);
+
+// Edad donut
+new Chart(document.getElementById('cEdad').getContext('2d'), {
+  type: 'doughnut',
+  data: {
+    labels: edadRangos,
+    datasets: [{
+      data: edadCants,
+      backgroundColor: ['#4f8ef7','#7c5af7','#a56af7','#2dd4a0','#f7b945','#f75a5a','#2dd4d4','#f75a8e'],
+      borderColor: '#0a0e1a', borderWidth: 2
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'right', labels: { boxWidth: 10, padding: 12, font: { size: 11 } } },
+      tooltip: { backgroundColor:'#1a2235', titleColor:'#e8edf5', bodyColor:'#8a9ab8', borderColor:'rgba(255,255,255,0.1)', borderWidth:1 }
+    }
+  }
+});
+
+// Planes chart
+new Chart(document.getElementById('cPlanes').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: planSemesters,
+    datasets: [
+      { label:'Aprobados', data:aprPct, backgroundColor: planSemesters.map((_,i) => i<7 ? '#2dd4a0' : 'rgba(45,212,160,0.85)'), borderRadius: 3 },
+      { label:'Reprobados', data:repPct, backgroundColor: planSemesters.map((_,i) => i<7 ? '#f7b945' : 'rgba(247,185,69,0.85)'), borderRadius: 3 },
+      { label:'Abandonos', data:abanPct, backgroundColor: planSemesters.map((_,i) => i<7 ? '#f75a5a' : 'rgba(247,90,90,0.85)'), borderRadius: 3 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: {
+      x: { stacked: false, grid:{color:'rgba(255,255,255,0.04)'}, ticks:{maxRotation:45} },
+      y: { grid:{color:'rgba(255,255,255,0.04)'}, ticks:{callback:v=>v+'%'} }
+    },
+    plugins: {
+      legend: { display: false },
+      tooltip: { backgroundColor:'#1a2235', titleColor:'#e8edf5', bodyColor:'#8a9ab8', borderColor:'rgba(255,255,255,0.1)', borderWidth:1, callbacks:{label:ctx=>` ${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}%`} },
+      annotation: {}
+    }
+  }
+});
+
+// Inscritos plan
+new Chart(document.getElementById('cInscritos').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: planSemesters,
+    datasets: [{
+      label: 'Inscritos',
+      data: inscritosPlan,
+      backgroundColor: planSemesters.map((_,i) => i<7 ? '#4f8ef7' : '#a56af7'),
+      borderRadius: 4
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend:{display:false}, tooltip:{backgroundColor:'#1a2235',titleColor:'#e8edf5',bodyColor:'#8a9ab8',borderColor:'rgba(255,255,255,0.1)',borderWidth:1} },
+    scales: {
+      x: { grid:{color:'rgba(255,255,255,0.04)'}, ticks:{maxRotation:45} },
+      y: { grid:{color:'rgba(255,255,255,0.04)'}, ticks:{callback:v=>v.toLocaleString()} }
+    }
+  }
+});
+
+// Top abandono materias
+new Chart(document.getElementById('cAbandonoMat').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: topMaterias,
+    datasets: [{
+      label: 'Tasa de abandono (%)',
+      data: topTasas,
+      backgroundColor: topTasas.map(t => t > 55 ? '#f75a5a' : t > 45 ? '#f7b945' : '#4f8ef7'),
+      borderRadius: 4
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend:{display:false}, tooltip:{backgroundColor:'#1a2235',titleColor:'#e8edf5',bodyColor:'#8a9ab8',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,callbacks:{label:ctx=>` ${ctx.parsed.x.toFixed(1)}%`}} },
+    scales: {
+      x: { grid:{color:'rgba(255,255,255,0.04)'}, ticks:{callback:v=>v+'%'}, max:80 },
+      y: { grid:{color:'rgba(255,255,255,0.04)'} }
+    }
+  }
+});
+
+// Trabajo
+makeLineChart('cTrabajo', trabajoYears, [
+  {label:'Trabaja', data:trabaja, borderColor:'#f7b945', backgroundColor:'rgba(247,185,69,0.05)', borderWidth:2, pointRadius:3, tension:0.3},
+  {label:'No trabaja', data:noTrabaja, borderColor:'#4f8ef7', backgroundColor:'rgba(79,142,247,0.05)', borderWidth:2, pointRadius:3, tension:0.3},
+  {label:'Eventual', data:eventual, borderColor:'#a56af7', backgroundColor:'rgba(165,106,247,0.05)', borderWidth:2, pointRadius:3, tension:0.3}
+]);
+
+// Colegio
+makeLineChart('cColegio', colegioYears, [
+  {label:'Fiscal', data:fiscal, borderColor:'#4f8ef7', backgroundColor:'rgba(79,142,247,0.05)', borderWidth:2, pointRadius:3, tension:0.3},
+  {label:'Particular', data:particular, borderColor:'#f7b945', backgroundColor:'rgba(247,185,69,0.05)', borderWidth:2, pointRadius:3, tension:0.3},
+  {label:'Mixto', data:mixto, borderColor:'#2dd4a0', backgroundColor:'rgba(45,212,160,0.05)', borderWidth:2, pointRadius:3, tension:0.3}
+]);
+
+// Vivienda
+makeLineChart('cVivienda', viviendaYears, [
+  {label:'Propia', data:propia, borderColor:'#4f8ef7', backgroundColor:'transparent', borderWidth:2, pointRadius:3, tension:0.3},
+  {label:'Alquilada', data:alquilada, borderColor:'#f7b945', backgroundColor:'transparent', borderWidth:2, pointRadius:3, tension:0.3},
+  {label:'Anticrético', data:anticretico, borderColor:'#f75a5a', backgroundColor:'transparent', borderWidth:2, pointRadius:3, tension:0.3},
+  {label:'Prestada', data:prestada, borderColor:'#2dd4a0', backgroundColor:'transparent', borderWidth:2, pointRadius:3, tension:0.3}
+]);
+
+// Permanencia
+new Chart(document.getElementById('cPermanencia').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: permLabels,
+    datasets:[{
+      label:'Estudiantes',
+      data:permData2023,
+      backgroundColor:['#4f8ef7','#7c5af7','#a56af7','#2dd4a0','#f7b945','#f75a8e','#f75a5a','#2dd4d4'],
+      borderRadius:4
+    }]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}, tooltip:{backgroundColor:'#1a2235',titleColor:'#e8edf5',bodyColor:'#8a9ab8',borderColor:'rgba(255,255,255,0.1)',borderWidth:1}},
+    scales:{x:{grid:{color:'rgba(255,255,255,0.04)'}},y:{grid:{color:'rgba(255,255,255,0.04)'}}}
+  }
+});
+
+// Jornada
+makeLineChart('cJornada', jornadaYears, [
+  {label:'Tiempo completo', data:tiempoCompleto, borderColor:'#f75a5a', backgroundColor:'transparent', borderWidth:2, pointRadius:3, tension:0.3},
+  {label:'Medio tiempo', data:medioTiempo, borderColor:'#f7b945', backgroundColor:'transparent', borderWidth:2, pointRadius:3, tension:0.3},
+  {label:'Eventual', data:eventualJ, borderColor:'#4f8ef7', backgroundColor:'transparent', borderWidth:2, pointRadius:3, tension:0.3},
+  {label:'Horario especial', data:horario, borderColor:'#2dd4a0', backgroundColor:'transparent', borderWidth:2, pointRadius:3, tension:0.3}
+]);
+
+// ==============================
+// NAVIGATION
+// ==============================
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('s-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ==============================
+// PROJECTION METHODS
+// ==============================
+const usedYears = [1992,1997,2002,2007,2012,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026];
+
+function linReg(xs, ys) {
+  const n = xs.length;
+  const mx = xs.reduce((a,b)=>a+b,0)/n;
+  const my = ys.reduce((a,b)=>a+b,0)/n;
+  let num=0, den=0;
+  for(let i=0;i<n;i++) { num+=(xs[i]-mx)*(ys[i]-my); den+=(xs[i]-mx)**2; }
+  const m = num/den; const b = my - m*mx;
+  return x => Math.round(m*x + b);
+}
+
+function polyReg2(xs, ys) {
+  const n = xs.length;
+  const xm = xs[0];
+  const xn = xs.map(x => x - xm);
+  let sx=0,sx2=0,sx3=0,sx4=0,sy=0,sxy=0,sx2y=0;
+  for(let i=0;i<n;i++){
+    const x=xn[i],y=ys[i];
+    sx+=x; sx2+=x*x; sx3+=x*x*x; sx4+=x*x*x*x; sy+=y; sxy+=x*y; sx2y+=x*x*y;
+  }
+  const A=[[n,sx,sx2],[sx,sx2,sx3],[sx2,sx3,sx4]];
+  const B=[sy,sxy,sx2y];
+  const det3=(m,v)=>{
+    const [a,b,c,d,e,f,g,h,k]=[m[0][0],m[0][1],m[0][2],m[1][0],m[1][1],m[1][2],m[2][0],m[2][1],m[2][2]];
+    return a*(e*k-f*h)-b*(d*k-f*g)+c*(d*h-e*g);
+  };
+  const det=det3(A);
+  const A0=[[B[0],A[0][1],A[0][2]],[B[1],A[1][1],A[1][2]],[B[2],A[2][1],A[2][2]]];
+  const A1=[[A[0][0],B[0],A[0][2]],[A[1][0],B[1],A[1][2]],[A[2][0],B[2],A[2][2]]];
+  const A2=[[A[0][0],A[0][1],B[0]],[A[1][0],A[1][1],B[1]],[A[2][0],A[2][1],B[2]]];
+  const c0=det3(A0)/det, c1=det3(A1)/det, c2=det3(A2)/det;
+  return x => Math.round(c0 + c1*(x-xm) + c2*(x-xm)**2);
+}
+
+function expReg(xs, ys) {
+  const lys = ys.map(y => Math.log(Math.max(y,1)));
+  const fn = linReg(xs, lys);
+  return x => Math.round(Math.exp(fn(x)));
+}
+
+function movingAvgProj(xs, ys, windowSize=5) {
+  const last = ys.slice(-windowSize);
+  const avg = last.reduce((a,b)=>a+b,0)/last.length;
+  const trend = (ys[ys.length-1] - ys[ys.length-windowSize]) / (windowSize-1);
+  return (x,i) => Math.round(avg + trend*(i+1));
+}
+
+function holtSmooth(xs, ys, alpha=0.4, beta=0.3) {
+  let L = ys[0], T = ys[1]-ys[0];
+  for(let i=1;i<ys.length;i++){
+    const Lp=L; const Tp=T;
+    L = alpha*ys[i] + (1-alpha)*(Lp+Tp);
+    T = beta*(L-Lp) + (1-beta)*Tp;
+  }
+  return (x,i) => Math.round(L + (i+1)*T);
+}
+
+const methodInfo = {
+  lineal: `<strong>Regresión Lineal:</strong> Ajusta una línea recta y = mx + b a los datos históricos minimizando el error cuadrático medio. Ideal cuando la tendencia es estable y sin curvaturas pronunciadas. Supone que el crecimiento futuro mantiene la misma tasa promedio que el histórico. <strong>Ventaja:</strong> Fácil de interpretar. <strong>Limitación:</strong> No captura aceleraciones ni desaceleraciones.`,
+  poly: `<strong>Regresión Polinomial (grado 2):</strong> Ajusta una curva y = ax² + bx + c a los datos históricos. Captura mejor tendencias que se aceleran o desaceleran. <strong>Ventaja:</strong> Más flexible que la lineal. <strong>Limitación:</strong> Puede sobreajustarse y producir proyecciones muy optimistas o pesimistas a largo plazo.`,
+  exp: `<strong>Crecimiento Exponencial:</strong> Modela el crecimiento como y = ae^(bx), donde b representa la tasa de crecimiento compuesta. Apropiado cuando el crecimiento es proporcional al tamaño actual de la población estudiantil. <strong>Ventaja:</strong> Refleja el efecto "bola de nieve". <strong>Limitación:</strong> Puede sobreestimar en el largo plazo.`,
+  media: `<strong>Media Móvil con Tendencia:</strong> Promedia los últimos 5 años y proyecta siguiendo la tendencia reciente. Da más peso a los datos recientes que a los históricos. <strong>Ventaja:</strong> Reactivo a cambios recientes (ej. boom post-COVID). <strong>Limitación:</strong> No usa toda la historia; menos estable a largo plazo.`,
+  holt: `<strong>Suavizado Exponencial Doble (Holt):</strong> Método que suaviza tanto el nivel (α=0.4) como la tendencia (β=0.3). Combina datos históricos y recientes dando pesos exponencialmente decrecientes. <strong>Ventaja:</strong> Balance entre historia y recencia. <strong>Limitación:</strong> Los parámetros α y β deben calibrarse; aquí usamos valores estándar.`
+};
+
+let projChartMatri = null, projChartNuevos = null, projChartGenero = null;
+
+function getProjections(method, ys, futureFn) {
+  const allYearsForProj = [2017,2018,2019,2020,2021,2022,2023,2024,2025,2026];
+  const allValsForProj = allYearsForProj.map(y => ys[usedYears.indexOf(y)]);
+  let fn;
+  if(method==='lineal') fn = x => linReg(allYearsForProj, allValsForProj)(x);
+  else if(method==='poly') fn = x => polyReg2(allYearsForProj, allValsForProj)(x);
+  else if(method==='exp') fn = x => expReg(allYearsForProj, allValsForProj)(x);
+  else if(method==='media') { const mFn = movingAvgProj(allYearsForProj, allValsForProj); fn = (x,i) => mFn(x,i); }
+  else if(method==='holt') { const hFn = holtSmooth(allYearsForProj, allValsForProj); fn = (x,i) => hFn(x,i); }
+  return futureYears.map((y,i) => (method==='media'||method==='holt') ? fn(y,i) : fn(y));
+}
+
+function selectMethod(method) {
+  document.querySelectorAll('.method-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-'+method).classList.add('active');
+  document.getElementById('method-info').innerHTML = methodInfo[method];
+
+  const futureMatri = getProjections(method, matriculados);
+  const futureNuevos = getProjections(method, nuevos);
+  const futureMasc = getProjections(method, masculino);
+  const futureFem = getProjections(method, femenino);
+
+  const allLabels = [...usedYears, ...futureYears];
+  const histLen = usedYears.length;
+
+  function makeProj(id, labels, histData, futureData, color, color2) {
+    const allData = [...histData, ...futureData];
+    const ds = [{
+      label:'Histórico',
+      data:[...histData,...Array(futureYears.length).fill(null)],
+      borderColor:color, backgroundColor:color.replace(')',',0.08)').replace('rgb','rgba'),
+      borderWidth:2, pointRadius:3, fill:true, tension:0.3
+    },{
+      label:'Proyección',
+      data:[...Array(histLen-1).fill(null), histData[histLen-1], ...futureData],
+      borderColor:color2 || color,
+      backgroundColor:'transparent',
+      borderWidth:2, borderDash:[6,4], pointRadius:4, pointStyle:'rectRot',
+      pointBackgroundColor:color2||color, fill:false, tension:0.3
+    }];
+    return ds;
+  }
+
+  // Matriculados
+  if(projChartMatri) projChartMatri.destroy();
+  const ctxM = document.getElementById('cProyMatri').getContext('2d');
+  const dsMatri = makeProj('cProyMatri', allLabels, matriculados, futureMatri, '#4f8ef7');
+  projChartMatri = new Chart(ctxM, {
+    type:'line',
+    data:{ labels:allLabels, datasets:dsMatri },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}, tooltip:{backgroundColor:'#1a2235',titleColor:'#e8edf5',bodyColor:'#8a9ab8',borderColor:'rgba(255,255,255,0.1)',borderWidth:1, callbacks:{label:ctx=>ctx.raw!=null?` ${ctx.dataset.label}: ${ctx.raw.toLocaleString()}`:''}}},
+      scales:{x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{maxRotation:45}},y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{callback:v=>v.toLocaleString()},beginAtZero:false}}
+    }
+  });
+
+  // Nuevos
+  if(projChartNuevos) projChartNuevos.destroy();
+  const ctxN = document.getElementById('cProyNuevos').getContext('2d');
+  projChartNuevos = new Chart(ctxN, {
+    type:'line',
+    data:{ labels:allLabels, datasets:makeProj('',allLabels,nuevos,futureNuevos,'#7c5af7') },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}, tooltip:{backgroundColor:'#1a2235',titleColor:'#e8edf5',bodyColor:'#8a9ab8',borderColor:'rgba(255,255,255,0.1)',borderWidth:1}},
+      scales:{x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{maxRotation:45}},y:{grid:{color:'rgba(255,255,255,0.04)'},beginAtZero:false}}
+    }
+  });
+
+  // Género
+  if(projChartGenero) projChartGenero.destroy();
+  const ctxG = document.getElementById('cProyGenero').getContext('2d');
+  projChartGenero = new Chart(ctxG, {
+    type:'line',
+    data:{ labels:allLabels, datasets:[
+      ...makeProj('',allLabels,masculino,futureMasc,'#4f8ef7'),
+      ...makeProj('',allLabels,femenino,futureFem,'#f75a8e')
+    ]},
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}, tooltip:{backgroundColor:'#1a2235',titleColor:'#e8edf5',bodyColor:'#8a9ab8',borderColor:'rgba(255,255,255,0.1)',borderWidth:1}},
+      scales:{x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{maxRotation:45}},y:{grid:{color:'rgba(255,255,255,0.04)'},beginAtZero:false}}
+    }
+  });
+
+  // Table
+  const tbody = document.getElementById('proj-tbody');
+  tbody.innerHTML = '';
+  const histRows = usedYears.map((y,i)=>({ y, m:matriculados[i], n:nuevos[i], ma:masculino[i], f:femenino[i], tipo:'Histórico' }));
+  const projRows = futureYears.map((y,i)=>({ y, m:futureMatri[i], n:futureNuevos[i], ma:futureMasc[i], f:futureFem[i], tipo:'Proyectado' }));
+  const allRows = [...histRows, ...projRows];
+  allRows.forEach((row,i) => {
+    const prev = allRows[i-1];
+    const delta = prev ? ((row.m - prev.m)/prev.m*100).toFixed(1) : '—';
+    const cls = row.tipo==='Proyectado' ? ' class="highlight-row"' : '';
+    const badge = row.tipo==='Proyectado' ? `<span class="badge badge-blue">Proyección</span>` : `<span class="badge badge-purple">Histórico</span>`;
+    const deltaHtml = delta!=='—' ? `<span class="${parseFloat(delta)>=0?'up':'down'}">${parseFloat(delta)>=0?'▲':'▼'} ${Math.abs(delta)}%</span>` : '—';
+    tbody.innerHTML += `<tr${cls}><td class="td-main">${row.y}</td><td>${row.m.toLocaleString()}</td><td>${deltaHtml}</td><td>${row.n.toLocaleString()}</td><td>${row.ma.toLocaleString()}</td><td>${row.f.toLocaleString()}</td><td>${badge}</td></tr>`;
+  });
+}
+
+// Init
+selectMethod('lineal');
+</script>
+</body>
+</html>
