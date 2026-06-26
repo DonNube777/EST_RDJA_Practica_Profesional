@@ -436,6 +436,223 @@
     font-size: 11px;
     color: var(--text3);
   }
+
+  /* ===== MATERIA CARDS ===== */
+  .materias-toolbar {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 1.25rem;
+  }
+  .materias-search {
+    flex: 1;
+    min-width: 220px;
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+  }
+  .materias-search::placeholder { color: var(--text3); }
+  .materias-search:focus { border-color: var(--accent); }
+  .materias-filter {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: var(--text2);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    outline: none;
+  }
+  .materias-count {
+    font-size: 12px;
+    color: var(--text3);
+    white-space: nowrap;
+    padding: 0 4px;
+  }
+
+  .materia-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 0.85rem;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .materia-card:hover { border-color: var(--border2); }
+  .materia-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .materia-sigla {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: rgba(79,142,247,0.1);
+    border: 1px solid rgba(79,142,247,0.2);
+    border-radius: 7px;
+    padding: 4px 9px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .materia-name {
+    flex: 1;
+    min-width: 140px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .materia-mini-stats {
+    display: flex;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .materia-mini-stat { text-align: center; min-width: 46px; }
+  .materia-mini-n {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .materia-mini-l {
+    font-size: 9px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 3px;
+  }
+  .materia-chevron {
+    flex-shrink: 0;
+    color: var(--text3);
+    transition: transform 0.25s ease;
+    display: flex;
+    align-items: center;
+  }
+  .materia-card.open .materia-chevron { transform: rotate(180deg); color: var(--accent); }
+
+  .materia-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    border-top: 1px solid transparent;
+  }
+  .materia-card.open .materia-body {
+    border-top: 1px solid var(--border);
+  }
+  .materia-body-inner { padding: 1.25rem; }
+
+  .materia-chart-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .materia-chart-box {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem;
+  }
+  .materia-chart-box-title {
+    font-size: 11px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+
+  .cef-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem;
+  }
+  .cef-col {
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--border);
+  }
+  .cef-col.causas { background: rgba(247,185,69,0.05); border-color: rgba(247,185,69,0.18); }
+  .cef-col.efectos { background: rgba(247,90,90,0.05); border-color: rgba(247,90,90,0.18); }
+  .cef-col.soluciones { background: rgba(45,212,160,0.05); border-color: rgba(45,212,160,0.18); }
+  .cef-col-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cef-col.causas .cef-col-title { color: var(--amber); }
+  .cef-col.efectos .cef-col-title { color: var(--red); }
+  .cef-col.soluciones .cef-col-title { color: var(--green); }
+  .cef-item {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.55;
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 0.6rem;
+  }
+  .cef-item:last-child { margin-bottom: 0; }
+  .cef-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+  }
+  .cef-col.causas .cef-item::before { background: var(--amber); }
+  .cef-col.efectos .cef-item::before { background: var(--red); }
+  .cef-col.soluciones .cef-item::before { background: var(--green); }
+
+  .perfil-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 100px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+  }
+
+  /* ===== TITULADOS YEAR CARDS (reuses materia-card base) ===== */
+  .titulado-resumen {
+    font-size: 12.5px;
+    color: var(--text2);
+    line-height: 1.6;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    margin-bottom: 1.1rem;
+  }
+  .titulado-resumen strong { color: var(--text); }
+
+  @media (max-width: 768px) {
+    .materia-chart-row { grid-template-columns: 1fr; }
+    .cef-grid { grid-template-columns: 1fr; }
+    .materia-mini-stats { gap: 8px; }
+    .materia-mini-stat { min-width: 38px; }
+  }
 </style>
 </head>
 <body>
@@ -472,6 +689,18 @@
   <button class="nav-btn" onclick="showSection('proyecciones')">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><circle cx="12" cy="12" r="4"/></svg>
     Proyecciones 2031
+  </button>
+  <button class="nav-btn" onclick="showSection('materias')">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    Estadísticas por Materia
+  </button>
+  <button class="nav-btn" onclick="showSection('empleabilidad')">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+    Empleabilidad
+  </button>
+  <button class="nav-btn" onclick="showSection('titulados')">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"/><path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.12"/></svg>
+    Titulados por Año
   </button>
 </nav>
 
@@ -798,6 +1027,211 @@
   </div>
 </section>
 
+<!-- ======================== SECTION: ESTADISTICAS POR MATERIA ======================== -->
+<section id="s-materias" class="section">
+  <p class="section-title">Estadísticas por Materia</p>
+  <p class="section-desc">Detalle de aprobación, reprobación y abandono por materia &mdash; Gestión 2017, Carrera de Informática. Datos del registro oficial de la carrera. Despliega cada materia para ver el análisis de causas, efectos y posibles soluciones.</p>
+
+  <div class="info-box">
+    <strong>Sobre este análisis:</strong> las causas y efectos presentados son hipótesis razonadas a partir del patrón estadístico de cada materia (nivel de aprobación, reprobación y abandono, y el tipo de materia), no encuestas directas a estudiantes o docentes. Sirven como punto de partida para una investigación más profunda, no como diagnóstico definitivo.
+  </div>
+
+  <div class="grid g4" style="margin-bottom:1.25rem;">
+    <div class="card">
+      <div class="card-title">Materias analizadas</div>
+      <div class="metric-big" style="color:var(--accent)" id="kpi-total-materias">66</div>
+      <div class="metric-sub">Gestión 2017 &middot; Pensum 1998</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Promedio de aprobación</div>
+      <div class="metric-big up" id="kpi-prom-apr">--</div>
+      <div class="metric-sub">Across todas las materias</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Promedio de abandono</div>
+      <div class="metric-big down" id="kpi-prom-aban">--</div>
+      <div class="metric-sub">Across todas las materias</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Materias en estado crítico</div>
+      <div class="metric-big neutral" id="kpi-criticas">--</div>
+      <div class="metric-sub">Aprobación &le; 20% o abandono &ge; 50%</div>
+    </div>
+  </div>
+
+  <div class="chart-card" style="margin-bottom:1.25rem;">
+    <div class="chart-card-title">Panorama general: aprobación vs. abandono por materia</div>
+    <div class="chart-card-sub">Cada punto es una materia. Arriba a la derecha: alta aprobación. Abajo a la derecha: alto riesgo (abandono alto, aprobación baja).</div>
+    <div class="chart-wrap" style="height:320px"><canvas id="cMateriaScatter" role="img" aria-label="Dispersión aprobación vs abandono por materia">Gráfico de dispersión de todas las materias.</canvas></div>
+  </div>
+
+  <div class="materias-toolbar">
+    <input type="text" class="materias-search" id="materiaSearch" placeholder="Buscar materia por nombre o sigla (ej. ANALISIS MATEMATICO, INF 111)..." oninput="renderMateriaCards()">
+    <select class="materias-filter" id="materiaFilter" onchange="renderMateriaCards()">
+      <option value="todas">Todas las materias</option>
+      <option value="alto_abandono">Alto abandono (&ge;50%)</option>
+      <option value="baja_aprobacion_critica">Aprobación crítica (&le;20%)</option>
+      <option value="alta_reprobacion">Alta reprobación (&ge;35%)</option>
+      <option value="alta_aprobacion">Alta aprobación (&ge;60%)</option>
+      <option value="intermedio">Desempeño intermedio</option>
+    </select>
+    <select class="materias-filter" id="materiaSort" onchange="renderMateriaCards()">
+      <option value="total_desc">Ordenar: más inscritos</option>
+      <option value="apr_asc">Ordenar: menor aprobación</option>
+      <option value="apr_desc">Ordenar: mayor aprobación</option>
+      <option value="aban_desc">Ordenar: mayor abandono</option>
+      <option value="alfa">Ordenar: alfabético</option>
+    </select>
+    <div class="materias-count" id="materiaCount"></div>
+  </div>
+
+  <div id="materiaCardsContainer"></div>
+</section>
+
+<!-- ======================== SECTION: EMPLEABILIDAD ======================== -->
+<section id="s-empleabilidad" class="section">
+  <p class="section-title">Empleabilidad</p>
+  <p class="section-desc">Métricas de empleabilidad de egresados en informática y carreras afines, recopiladas de fuentes públicas de universidades latinoamericanas y datos del mercado laboral boliviano.</p>
+
+  <div class="info-box">
+    <strong>Sobre estos datos:</strong> a diferencia del resto del dashboard, esta sección no proviene de registros internos de la carrera, sino de fuentes externas publicadas por cada institución. Los períodos y metodologías de medición varían entre fuentes, por lo que las cifras no son directamente comparables entre sí; se presentan agrupadas por institución para mantener el contexto de cada una.
+  </div>
+
+  <div class="grid g4" style="margin-bottom:1.25rem;">
+    <div class="card">
+      <div class="card-title">UTA Chile &middot; Empleabilidad general</div>
+      <div class="metric-big up">82.8%</div>
+      <div class="metric-sub">Ing. Civil en Computación e Informática, 2010&ndash;2014</div>
+    </div>
+    <div class="card">
+      <div class="card-title">UMSA &middot; Sector público</div>
+      <div class="metric-big" style="color:var(--accent)">74.6%</div>
+      <div class="metric-sub">Egresados de Informática empleados en sector público</div>
+    </div>
+    <div class="card">
+      <div class="card-title">UMSA &middot; Profesionales sin empleo</div>
+      <div class="metric-big down">3.4%</div>
+      <div class="metric-sub">Egresados de Informática que no trabajan</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Bolivia &middot; Demanda en TI</div>
+      <div class="metric-big neutral">30%</div>
+      <div class="metric-sub">Participación de Tecnología e Informática en demanda sectorial, ONT 2025</div>
+    </div>
+  </div>
+
+  <div class="chart-card" style="margin-bottom:1.25rem;">
+    <div class="chart-card-title">Comparativa de tasas de empleabilidad por institución</div>
+    <div class="chart-card-sub">Universidades latinoamericanas con datos públicos de seguimiento a egresados en informática/computación</div>
+    <div class="chart-wrap" style="height:300px"><canvas id="cEmpleabilidadInst" role="img" aria-label="Comparativa de empleabilidad por institución">Tasas de empleabilidad por universidad.</canvas></div>
+  </div>
+
+  <div class="grid g2" style="margin-bottom:1.25rem;">
+    <div class="chart-card">
+      <div class="chart-card-title">UTA Chile &mdash; Evolución por período</div>
+      <div class="chart-card-sub">Tasa de empleabilidad de egresados ICCI por cohorte</div>
+      <div class="chart-wrap" style="height:260px"><canvas id="cEmpleabilidadUTA" role="img" aria-label="Empleabilidad UTA por período">Evolución de empleabilidad UTA.</canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-title">UMSA &mdash; Situación laboral de egresados de Informática</div>
+      <div class="chart-card-sub">Distribución entre sector público, privado y sin empleo</div>
+      <div class="chart-wrap" style="height:260px"><canvas id="cEmpleabilidadUMSA" role="img" aria-label="Situación laboral egresados UMSA">Sector público, privado y sin empleo.</canvas></div>
+    </div>
+  </div>
+
+  <div class="chart-card" style="margin-bottom:1.25rem;">
+    <div class="chart-card-title">Contexto del mercado laboral boliviano (ONT 2025)</div>
+    <div class="chart-card-sub">Tasa de desempleo urbano y demanda sectorial relativa</div>
+    <div class="chart-wrap" style="height:260px"><canvas id="cMercadoBolivia" role="img" aria-label="Mercado laboral boliviano 2025">Desempleo y demanda sectorial en Bolivia.</canvas></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-card-title">Tabla detallada de fuentes</div>
+    <div class="chart-card-sub">Todos los registros utilizados en esta sección, con su institución de origen</div>
+    <div style="overflow-x:auto; margin-top:0.75rem;">
+      <table class="data-table">
+        <thead>
+          <tr><th>Institución / Fuente</th><th>Programa / Sector</th><th>Métrica</th><th>Valor</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="td-main">Universidad de Tarapacá (UTA)</td><td>Ing. Civil en Computación e Informática</td><td>Tasa de empleabilidad general (2010&ndash;2014)</td><td><span class="badge badge-green">82.8%</span></td></tr>
+          <tr class="highlight-row"><td class="td-main">Universidad de Tarapacá (UTA)</td><td>ICCI</td><td>Tasa de empleabilidad (período 2011&ndash;2014)</td><td><span class="badge badge-green">92.5%</span></td></tr>
+          <tr><td class="td-main">Universidad de Tarapacá (UTA)</td><td>ICCI</td><td>Tasa de empleabilidad (período 2007&ndash;2010)</td><td><span class="badge badge-green">86.7%</span></td></tr>
+          <tr class="highlight-row"><td class="td-main">Universidad de Tarapacá (UTA)</td><td>ICCI</td><td>Tiempo promedio al primer empleo</td><td><span class="badge badge-blue">2 meses</span></td></tr>
+          <tr><td class="td-main">Santo Tomás (Chile)</td><td>Ingeniería en Informática</td><td>Empleabilidad al 1er año (2023)</td><td><span class="badge badge-green">76.2%</span></td></tr>
+          <tr class="highlight-row"><td class="td-main">Santo Tomás (Chile)</td><td>Analista Programador</td><td>Empleabilidad al 1er año (2023)</td><td><span class="badge badge-amber">64.8%</span></td></tr>
+          <tr><td class="td-main">UMSA (Bolivia)</td><td>Administración de Empresas</td><td>Presencia en organizaciones públicas/privadas</td><td><span class="badge badge-green">95.8%</span></td></tr>
+          <tr class="highlight-row"><td class="td-main">UMSA (Bolivia)</td><td>Informática</td><td>Empleados en sector público</td><td><span class="badge badge-blue">74.6%</span></td></tr>
+          <tr><td class="td-main">UMSA (Bolivia)</td><td>Informática</td><td>Empleados en sector privado</td><td><span class="badge badge-purple">16.1%</span></td></tr>
+          <tr class="highlight-row"><td class="td-main">UMSA (Bolivia)</td><td>Informática</td><td>Profesionales que no trabajan</td><td><span class="badge badge-red">3.4%</span></td></tr>
+          <tr><td class="td-main">ONT Bolivia (2025)</td><td>Desocupación urbana</td><td>Tasa de desempleo (2T 2025)</td><td><span class="badge badge-amber">3.1%</span></td></tr>
+          <tr class="highlight-row"><td class="td-main">ONT Bolivia (2025)</td><td>Demanda sectorial</td><td>Servicios profesionales</td><td><span class="badge badge-blue">32%</span></td></tr>
+          <tr><td class="td-main">ONT Bolivia (2025)</td><td>Demanda sectorial</td><td>Tecnología e informática</td><td><span class="badge badge-blue">30%</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== SECTION: TITULADOS POR AÑO ======================== -->
+<section id="s-titulados" class="section">
+  <p class="section-title">Titulados por Año</p>
+  <p class="section-desc">Evolución de estudiantes titulados de la Carrera de Informática, gestiones 2017&ndash;2025, junto con un análisis de posibles causas detrás de los años con mayor o menor número de titulaciones.</p>
+
+  <div class="info-box">
+    <strong>Sobre este análisis:</strong> las explicaciones por año son hipótesis razonadas a partir del patrón de los datos (comparando cada año con el contexto conocido: pandemia, acumulación de rezago, crecimiento de matrícula, etc.), no una investigación directa con egresados. Sirven como punto de partida para profundizar, no como diagnóstico definitivo.
+  </div>
+
+  <div class="grid g4" style="margin-bottom:1.25rem;">
+    <div class="card">
+      <div class="card-title">Total titulados 2017&ndash;2025</div>
+      <div class="metric-big" style="color:var(--accent)">1,155</div>
+      <div class="metric-sub">Suma de las 9 gestiones con dato registrado</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Promedio anual</div>
+      <div class="metric-big neutral">128</div>
+      <div class="metric-sub">Titulados por gestión, en promedio</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Año con más titulados</div>
+      <div class="metric-big up">2021 &middot; 171</div>
+      <div class="metric-sub">Pico post-pandemia</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Año con menos titulados</div>
+      <div class="metric-big down">2020 &middot; 63</div>
+      <div class="metric-sub">Mínimo histórico del período</div>
+    </div>
+  </div>
+
+  <div class="chart-card" style="margin-bottom:1.25rem;">
+    <div class="chart-card-title">Titulados por gestión, 2017&ndash;2025</div>
+    <div class="chart-card-sub">Número absoluto de estudiantes titulados cada año</div>
+    <div class="chart-wrap" style="height:300px"><canvas id="cTituladosAnio" role="img" aria-label="Titulados por año">Evolución de titulados 2017-2025.</canvas></div>
+  </div>
+
+  <div class="chart-card" style="margin-bottom:1.25rem;">
+    <div class="chart-card-title">Tasa de titulación sobre matrícula total</div>
+    <div class="chart-card-sub">Titulados como porcentaje de los alumnos totales matriculados ese año</div>
+    <div class="chart-wrap" style="height:260px"><canvas id="cTasaTitulacion" role="img" aria-label="Tasa de titulación sobre matrícula">Tasa de titulación por año.</canvas></div>
+  </div>
+
+  <div class="chart-card" style="margin-bottom:1.25rem;">
+    <div class="chart-card-title">Inscritos nuevos vs. titulados &mdash; el ciclo completo</div>
+    <div class="chart-card-sub">Comparación entre quienes entran cada año y quienes salen titulados, sin relación de cohorte directa (la carrera dura varios años)</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-dot" style="background:#4f8ef7"></span>Inscritos nuevos</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#2dd4a0"></span>Titulados</div>
+    </div>
+    <div class="chart-wrap" style="height:280px"><canvas id="cCicloCompleto" role="img" aria-label="Inscritos nuevos vs titulados">Comparación de entrada y salida de estudiantes.</canvas></div>
+  </div>
+
+  <p class="section-title" style="font-size:1.05rem; margin-top:2rem;">Análisis año por año</p>
+  <p class="section-desc">Despliega cada gestión para ver el detalle y las causas más probables detrás del número de titulados.</p>
+  <div id="tituladosCardsContainer"></div>
+</section>
+
 </main>
 
 <footer class="footer">
@@ -810,7 +1244,10 @@
       </div>
     </div>
     <div>
-      <div class="footer-creadores-label">Elaborado por</div>
+      <div class="footer-creadores-label">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Elaborado por
+      </div>
       <div class="footer-person">
         <div class="footer-avatar">RG</div>
         <div class="footer-person-name">Rodrigo Joel Guachalla Aguirre</div>
@@ -1101,7 +1538,9 @@ function showSection(id) {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('s-' + id).classList.add('active');
-  event.target.classList.add('active');
+  event.currentTarget.classList.add('active');
+  if (id === 'empleabilidad' && typeof ensureEmpleabilidadBuilt === 'function') ensureEmpleabilidadBuilt();
+  if (id === 'titulados' && typeof ensureTituladosBuilt === 'function') ensureTituladosBuilt();
 }
 
 // ==============================
@@ -1276,6 +1715,543 @@ function selectMethod(method) {
     tbody.innerHTML += `<tr${cls}><td class="td-main">${row.y}</td><td>${row.m.toLocaleString()}</td><td>${deltaHtml}</td><td>${row.n.toLocaleString()}</td><td>${row.ma.toLocaleString()}</td><td>${row.f.toLocaleString()}</td><td>${badge}</td></tr>`;
   });
 }
+
+const materiasData = [
+  {sigla:'INF 111',nombre:'INTRODUCCION A LA INFORMATICA',aprob:86,rep:111,aban:264,pctApr:18.6,pctRep:24.1,pctAban:57.3,total:461,area:'informatica_general',perfil:'alto_abandono',causas:['Materia de los primeros semestres donde el estudiante aún está decidiendo si la carrera es lo que esperaba.','Choque con materias paralelas de matemática o física que consumen la mayor parte del tiempo de estudio disponible.','Posible bajo seguimiento individual en grupos numerosos, donde el abandono temprano pasa desapercibido.'],efectos:['Contribuye directamente a la deserción general de la carrera en el primer año.','Estudiantes que sí continúan llegan con bases más débiles a materias posteriores que dependen de esta.','Aumenta la brecha entre el número de inscritos al inicio y los que realmente avanzan de semestre.'],soluciones:['Tutorías de acompañamiento en el primer semestre, con seguimiento activo de asistencia.','Coordinar cronogramas de evaluación entre materias paralelas para evitar la sobrecarga simultánea.','Sistema de alerta temprana cuando un estudiante deja de asistir varias clases consecutivas.']},
+  {sigla:'LAB 111',nombre:'LABORATORIO DE INF 111',aprob:122,rep:92,aban:176,pctApr:31.3,pctRep:23.6,pctAban:45.1,total:390,area:'laboratorio',perfil:'intermedio',causas:['Posible bajo control del docente ayudante sobre la copia de prácticas entre estudiantes.','Dificultad para conseguir o configurar herramientas fuera del horario de clase.','Diferencias de nivel previo en manejo de computadoras entre estudiantes del mismo paralelo.'],efectos:['Algunos estudiantes aprueban sin haber desarrollado realmente la habilidad evaluada.','Frustración de quienes sí hacen el trabajo propio al verse igualados con quienes copian.','Vacíos prácticos que se notan recién en materias posteriores más exigentes.'],soluciones:['Evaluaciones individuales con variantes por estudiante para reducir la copia.','Acceso a laboratorios de la facultad en horarios extendidos.','Diagnóstico inicial de nivel para formar grupos de apoyo entre pares.']},
+  {sigla:'INF 112',nombre:'ORGANIZACION DE COMPUTADORAS',aprob:113,rep:108,aban:194,pctApr:27.2,pctRep:26.0,pctAban:46.7,total:415,area:'informatica_general',perfil:'intermedio',causas:['Variación en la exigencia entre paralelos del mismo curso según el docente asignado.','Heterogeneidad de nivel previo entre estudiantes del mismo semestre.','Posible bajo control de asistencia que permite acumular atraso sin corrección oportuna.'],efectos:['Resultados dispersos entre paralelos que generan percepción de inequidad entre estudiantes.','Algunos estudiantes necesitan más de un intento para aprobar, retrasando su malla curricular.','Nivel desigual de preparación al llegar a materias posteriores que dependen de este contenido.'],soluciones:['Homologar criterios de evaluación entre los distintos paralelos de la materia.','Diagnóstico de nivel al inicio del semestre para identificar quién necesita apoyo adicional.','Seguimiento de asistencia con alertas tempranas ante ausencias reiteradas.']},
+  {sigla:'INF 113',nombre:'LABORATORIO DE COMPUTACION',aprob:147,rep:107,aban:164,pctApr:35.2,pctRep:25.6,pctAban:39.2,total:418,area:'informatica_general',perfil:'intermedio',causas:['Variación en la exigencia entre paralelos del mismo curso según el docente asignado.','Heterogeneidad de nivel previo entre estudiantes del mismo semestre.','Posible bajo control de asistencia que permite acumular atraso sin corrección oportuna.'],efectos:['Resultados dispersos entre paralelos que generan percepción de inequidad entre estudiantes.','Algunos estudiantes necesitan más de un intento para aprobar, retrasando su malla curricular.','Nivel desigual de preparación al llegar a materias posteriores que dependen de este contenido.'],soluciones:['Homologar criterios de evaluación entre los distintos paralelos de la materia.','Diagnóstico de nivel al inicio del semestre para identificar quién necesita apoyo adicional.','Seguimiento de asistencia con alertas tempranas ante ausencias reiteradas.']},
+  {sigla:'MAT 114',nombre:'MATEMATICA DISCRETA I',aprob:132,rep:247,aban:344,pctApr:18.2,pctRep:34.2,pctAban:47.6,total:723,area:'matematica',perfil:'baja_aprobacion_critica',causas:['Considerando que es de las materias con peor rendimiento histórico, probablemente el método de evaluación es muy rígido (pocos exámenes de alto peso, sin parciales formativos).','Brecha entre el nivel de abstracción exigido y la preparación previa de bachillerato.','Posible bajo control de asistencia o seguimiento docente que permite que el atraso se acumule sin corrección.'],efectos:['Tasa de aprobación tan baja vuelve la materia un filtro de facto que decide quién continúa en la carrera.','Generación de fama o \'mito\' negativo entre estudiantes nuevos, lo que aumenta la ansiedad incluso antes de cursarla.','Estudiantes terminan retrasando su malla curricular varios semestres por esta única materia.'],soluciones:['Dividir la evaluación en más instancias de menor peso (exámenes cortos, prácticas calificadas) en vez de pocos exámenes decisivos.','Banco de ejercicios resueltos y guías de estudio publicadas con anticipación.','Revisión curricular para verificar si el nivel exigido corresponde al semestre en que se dicta.']},
+  {sigla:'MAT 115',nombre:'ANALISIS MATEMATICO I',aprob:65,rep:257,aban:507,pctApr:7.8,pctRep:31.0,pctAban:61.1,total:829,area:'matematica',perfil:'alto_abandono',causas:['Base insuficiente de matemática del colegio: muchos ingresan sin dominar álgebra y trigonometría básica.','Ritmo de avance del docente incompatible con el nivel real de entrada de los estudiantes.','Choque con materias paralelas de alta carga (física, otra matemática), lo que lleva a priorizar y abandonar esta.'],efectos:['Acumulación de arrastre: la materia se vuelve un cuello de botella que retrasa varios semestres siguientes.','Frustración temprana que empuja a algunos estudiantes a replantear si la carrera es para ellos.','Sobrecarga del semestre siguiente al repetirla junto con materias nuevas.'],soluciones:['Nivelatorio o curso propedéutico de matemática antes de empezar la materia formal.','Tutorías entre pares (estudiantes de semestres avanzados) con horario fijo semanal.','Evaluación diagnóstica en la primera semana para detectar a tiempo a quien necesita apoyo extra.']},
+  {sigla:'LIN 116',nombre:'GRAMATICA ESPAÑOLA',aprob:133,rep:177,aban:137,pctApr:29.8,pctRep:39.6,pctAban:30.6,total:447,area:'idioma',perfil:'alta_reprobacion',causas:['Posible desconexión entre los temas de mayor peso en el examen y los más enfatizados en clase.','Trampas o copia que, al ser detectadas, generan anulación y reprobación directa.','Estudiantes que llegan al examen sin haber practicado lo suficiente durante el semestre.'],efectos:['Repetición de la materia que consume cupos y genera congestión en los paralelos del siguiente período.','Desgaste motivacional que se traslada a materias relacionadas del mismo semestre.','Percepción de inconsistencia entre lo enseñado y lo evaluado, lo que reduce la confianza en el curso.'],soluciones:['Alinear explícitamente el contenido de clase con los temas de evaluación, comunicándolo con anticipación.','Mayor control y variantes de examen para reducir la copia.','Prácticas calificadas distribuidas en el semestre en vez de pocos exámenes de alto peso.']},
+  {sigla:'INF 121',nombre:'ALGORITMOS Y PROGRAMACION',aprob:113,rep:114,aban:125,pctApr:32.1,pctRep:32.4,pctAban:35.5,total:352,area:'avanzada_teorica',perfil:'intermedio',causas:['Contenido abstracto (teoría de la computación, algoritmos avanzados) que exige razonamiento formal poco entrenado antes.','Bibliografía en inglés o de difícil acceso que dificulta el estudio autónomo.','Bajo número de docentes especializados en el área, lo que limita la calidad del acompañamiento.'],efectos:['Estudiantes evitan inscribirse en electivas similares en semestres posteriores.','Brecha entre la formación teórica recibida y las exigencias reales del mercado laboral en estas áreas.','Concentración de la matrícula en líneas más \'seguras\' del plan de estudios.'],soluciones:['Material de apoyo en español, elaborado o traducido por el propio docente o ayudantes.','Seminarios cortos previos que repasen las bases necesarias antes de iniciar el contenido avanzado.','Vincular el contenido con aplicaciones actuales (ej. IA aplicada a proyectos reales) para mayor motivación.']},
+  {sigla:'LAB 121',nombre:'LABORATORIO DE INF 121',aprob:73,rep:78,aban:201,pctApr:20.7,pctRep:22.1,pctAban:57.1,total:352,area:'laboratorio',perfil:'alto_abandono',causas:['Requiere asistencia presencial obligatoria que choca con estudiantes que trabajan en horario similar.','Dependencia de equipos o software que puede fallar y desincentivar la asistencia continua.','Avance acumulativo: faltar a una sesión práctica dificulta seguir el ritmo de las siguientes.'],efectos:['Brecha de habilidades prácticas entre quienes completan el laboratorio y quienes lo abandonan.','Repetición del laboratorio sin haber aprovechado computadoras o software ya disponible en la primera vez.','Menor preparación práctica para materias posteriores que asumen estas habilidades como base.'],soluciones:['Horarios alternativos o grabación de sesiones para quienes trabajan.','Material de recuperación para sesiones perdidas, disponible antes del siguiente laboratorio.','Evaluación de habilidades modular, no solo acumulativa al final del semestre.']},
+  {sigla:'FIS 122',nombre:'FISICA I',aprob:85,rep:105,aban:230,pctApr:20.2,pctRep:25.0,pctAban:54.8,total:420,area:'fisica',perfil:'alto_abandono',causas:['Requiere base matemática sólida (cálculo, vectores) que muchos estudiantes aún no han consolidado en este semestre.','Percepción de la materia como ajena al núcleo de la carrera de informática, lo que reduce la motivación para insistir.','Choque de horario y carga con materias de matemática del mismo nivel.'],efectos:['Contribuye al cuello de botella general de los primeros semestres junto con las materias de matemática.','Estudiantes que abandonan pierden la oportunidad de aplicar la física a proyectos de hardware o robótica más adelante.','Retraso curricular acumulado al tener que repetir la materia en semestres posteriores.'],soluciones:['Reforzar la conexión entre los contenidos de física y aplicaciones reales de informática (robótica, sensores).','Nivelatorio breve de matemática aplicada antes de iniciar la materia.','Tutorías de apoyo coordinadas con el departamento de física.']},
+  {sigla:'LAB 122',nombre:'LABORATORIO DE FISICA I',aprob:116,rep:50,aban:136,pctApr:38.4,pctRep:16.6,pctAban:45.0,total:302,area:'laboratorio',perfil:'intermedio',causas:['Posible bajo control del docente ayudante sobre la copia de prácticas entre estudiantes.','Dificultad para conseguir o configurar herramientas fuera del horario de clase.','Diferencias de nivel previo en manejo de computadoras entre estudiantes del mismo paralelo.'],efectos:['Algunos estudiantes aprueban sin haber desarrollado realmente la habilidad evaluada.','Frustración de quienes sí hacen el trabajo propio al verse igualados con quienes copian.','Vacíos prácticos que se notan recién en materias posteriores más exigentes.'],soluciones:['Evaluaciones individuales con variantes por estudiante para reducir la copia.','Acceso a laboratorios de la facultad en horarios extendidos.','Diagnóstico inicial de nivel para formar grupos de apoyo entre pares.']},
+  {sigla:'MAT 123',nombre:'MATEMATICA DISCRETA II',aprob:93,rep:22,aban:81,pctApr:47.4,pctRep:11.2,pctAban:41.3,total:196,area:'matematica',perfil:'intermedio',causas:['Carga horaria competida con otras materias del mismo nivel de dificultad.','Variación en la exigencia entre paralelos según el docente asignado.','Estudiantes que ya repiten la materia y arrastran vacíos de gestiones anteriores.'],efectos:['Resultados dispersos entre paralelos, generando percepción de inequidad.','Algunos estudiantes acumulan más de un intento antes de aprobar, retrasando su malla.','Nivel desigual de preparación al llegar a materias posteriores que dependen de esta.'],soluciones:['Homologar criterios de evaluación entre paralelos de la misma materia.','Identificar y apoyar a tiempo a quienes ya repiten la materia más de una vez.','Reforzar contenidos básicos al inicio del semestre antes de avanzar a temas nuevos.']},
+  {sigla:'MAT 124',nombre:'ALGEBRA LINEAL',aprob:82,rep:203,aban:242,pctApr:15.6,pctRep:38.5,pctAban:45.9,total:527,area:'matematica',perfil:'baja_aprobacion_critica',causas:['Considerando que es de las materias con peor rendimiento histórico, probablemente el método de evaluación es muy rígido (pocos exámenes de alto peso, sin parciales formativos).','Brecha entre el nivel de abstracción exigido y la preparación previa de bachillerato.','Posible bajo control de asistencia o seguimiento docente que permite que el atraso se acumule sin corrección.'],efectos:['Tasa de aprobación tan baja vuelve la materia un filtro de facto que decide quién continúa en la carrera.','Generación de fama o \'mito\' negativo entre estudiantes nuevos, lo que aumenta la ansiedad incluso antes de cursarla.','Estudiantes terminan retrasando su malla curricular varios semestres por esta única materia.'],soluciones:['Dividir la evaluación en más instancias de menor peso (exámenes cortos, prácticas calificadas) en vez de pocos exámenes decisivos.','Banco de ejercicios resueltos y guías de estudio publicadas con anticipación.','Revisión curricular para verificar si el nivel exigido corresponde al semestre en que se dicta.']},
+  {sigla:'MAT 125',nombre:'ANALISIS MATEMATICO II',aprob:59,rep:96,aban:165,pctApr:18.4,pctRep:30.0,pctAban:51.6,total:320,area:'matematica',perfil:'alto_abandono',causas:['Base insuficiente de matemática del colegio: muchos ingresan sin dominar álgebra y trigonometría básica.','Ritmo de avance del docente incompatible con el nivel real de entrada de los estudiantes.','Choque con materias paralelas de alta carga (física, otra matemática), lo que lleva a priorizar y abandonar esta.'],efectos:['Acumulación de arrastre: la materia se vuelve un cuello de botella que retrasa varios semestres siguientes.','Frustración temprana que empuja a algunos estudiantes a replantear si la carrera es para ellos.','Sobrecarga del semestre siguiente al repetirla junto con materias nuevas.'],soluciones:['Nivelatorio o curso propedéutico de matemática antes de empezar la materia formal.','Tutorías entre pares (estudiantes de semestres avanzados) con horario fijo semanal.','Evaluación diagnóstica en la primera semana para detectar a tiempo a quien necesita apoyo extra.']},
+  {sigla:'INF 131',nombre:'ESTRUCTURA DE DATOS Y ALGORITMOS',aprob:40,rep:49,aban:93,pctApr:22.0,pctRep:26.9,pctAban:51.1,total:182,area:'avanzada_teorica',perfil:'alto_abandono',causas:['Materia electiva o de semestres altos que compite directamente con la elaboración de la tesis o el trabajo del estudiante.','Contenido de frontera (IA, robótica, computabilidad) que exige una base matemática y de programación ya consolidada.','Grupos pequeños donde la ausencia de pocos estudiantes representa un porcentaje de abandono muy alto.'],efectos:['Estudiantes que llegan a estas materias en una etapa avanzada y ya priorizan terminar la carrera por otras vías.','Posible pérdida de interés en líneas de especialización de vanguardia si la primera experiencia es negativa.','Estadística de abandono puede estar inflada por el tamaño pequeño de la muestra (pocos inscritos).'],soluciones:['Verificar el nivel de prerrequisitos efectivamente exigido antes de inscribir la materia.','Flexibilizar el cronograma para estudiantes que cursan junto con su taller de tesis.','Proyectos aplicados y de interés actual (ej. proyectos con datos reales) para sostener la motivación.']},
+  {sigla:'LAB 131',nombre:'LABORATORIO DE INF 131',aprob:62,rep:47,aban:129,pctApr:26.1,pctRep:19.7,pctAban:54.2,total:238,area:'laboratorio',perfil:'alto_abandono',causas:['Requiere asistencia presencial obligatoria que choca con estudiantes que trabajan en horario similar.','Dependencia de equipos o software que puede fallar y desincentivar la asistencia continua.','Avance acumulativo: faltar a una sesión práctica dificulta seguir el ritmo de las siguientes.'],efectos:['Brecha de habilidades prácticas entre quienes completan el laboratorio y quienes lo abandonan.','Repetición del laboratorio sin haber aprovechado computadoras o software ya disponible en la primera vez.','Menor preparación práctica para materias posteriores que asumen estas habilidades como base.'],soluciones:['Horarios alternativos o grabación de sesiones para quienes trabajan.','Material de recuperación para sesiones perdidas, disponible antes del siguiente laboratorio.','Evaluación de habilidades modular, no solo acumulativa al final del semestre.']},
+  {sigla:'FIS 132',nombre:'FISICA II',aprob:63,rep:71,aban:83,pctApr:29.0,pctRep:32.7,pctAban:38.2,total:217,area:'fisica',perfil:'intermedio',causas:['Brecha entre el nivel de física del colegio y el nivel universitario exigido.','Carga simultánea con materias de matemática que comparten la misma base conceptual exigente.','Posible variación de exigencia entre paralelos según el docente.'],efectos:['Resultados dispersos que generan percepción de inequidad entre paralelos.','Retraso para estudiantes que necesitan más de un intento para aprobar.','Base débil que afecta el desempeño en materias posteriores relacionadas (laboratorios de física, electrónica).'],soluciones:['Homologar criterios de evaluación entre paralelos.','Guías de ejercicios resueltos disponibles desde el inicio del semestre.','Coordinación de cronograma con materias de matemática paralelas para evitar sobrecarga simultánea.']},
+  {sigla:'LAB 132',nombre:'LABORATORIO DE FISICA II',aprob:146,rep:19,aban:55,pctApr:66.4,pctRep:8.6,pctAban:25.0,total:220,area:'laboratorio',perfil:'alta_aprobacion',causas:['Formato práctico y aplicado que conecta mejor con el interés de quienes eligieron la carrera.','Retroalimentación más inmediata (el código funciona o no) que en materias teóricas.','Posible menor exigencia relativa comparado con la materia teórica asociada.'],efectos:['Buena base práctica que facilita el paso a materias de programación más avanzadas.','Mayor motivación y permanencia en la carrera tras experiencias prácticas positivas.','Riesgo de que la aprobación alta no siempre refleje dominio real si la exigencia es baja.'],soluciones:['Mantener el enfoque práctico, ampliándolo a otras materias más teóricas si es posible.','Verificar periódicamente que el nivel de exigencia siga siendo adecuado para el semestre.','Usar este laboratorio como espacio de detección temprana de talento para investigación o ayudantías.']},
+  {sigla:'EST 133',nombre:'ESTADISTICA I',aprob:28,rep:77,aban:194,pctApr:9.4,pctRep:25.8,pctAban:64.9,total:299,area:'matematica',perfil:'alto_abandono',causas:['Base insuficiente de matemática del colegio: muchos ingresan sin dominar álgebra y trigonometría básica.','Ritmo de avance del docente incompatible con el nivel real de entrada de los estudiantes.','Choque con materias paralelas de alta carga (física, otra matemática), lo que lleva a priorizar y abandonar esta.'],efectos:['Acumulación de arrastre: la materia se vuelve un cuello de botella que retrasa varios semestres siguientes.','Frustración temprana que empuja a algunos estudiantes a replantear si la carrera es para ellos.','Sobrecarga del semestre siguiente al repetirla junto con materias nuevas.'],soluciones:['Nivelatorio o curso propedéutico de matemática antes de empezar la materia formal.','Tutorías entre pares (estudiantes de semestres avanzados) con horario fijo semanal.','Evaluación diagnóstica en la primera semana para detectar a tiempo a quien necesita apoyo extra.']},
+  {sigla:'MAT 134',nombre:'ANALISIS MATEMATICO III',aprob:34,rep:126,aban:128,pctApr:11.8,pctRep:43.8,pctAban:44.4,total:288,area:'matematica',perfil:'baja_aprobacion_critica',causas:['Considerando que es de las materias con peor rendimiento histórico, probablemente el método de evaluación es muy rígido (pocos exámenes de alto peso, sin parciales formativos).','Brecha entre el nivel de abstracción exigido y la preparación previa de bachillerato.','Posible bajo control de asistencia o seguimiento docente que permite que el atraso se acumule sin corrección.'],efectos:['Tasa de aprobación tan baja vuelve la materia un filtro de facto que decide quién continúa en la carrera.','Generación de fama o \'mito\' negativo entre estudiantes nuevos, lo que aumenta la ansiedad incluso antes de cursarla.','Estudiantes terminan retrasando su malla curricular varios semestres por esta única materia.'],soluciones:['Dividir la evaluación en más instancias de menor peso (exámenes cortos, prácticas calificadas) en vez de pocos exámenes decisivos.','Banco de ejercicios resueltos y guías de estudio publicadas con anticipación.','Revisión curricular para verificar si el nivel exigido corresponde al semestre en que se dicta.']},
+  {sigla:'LIN 135',nombre:'IDIOMA I',aprob:102,rep:43,aban:89,pctApr:43.6,pctRep:18.4,pctAban:38.0,total:234,area:'idioma',perfil:'intermedio',causas:['Estudiantes de informática suelen dar menor prioridad a una materia fuera de su área técnica.','Metodología de enseñanza de idiomas distinta a la lógica con la que están acostumbrados a estudiar.','Niveles de entrada muy dispares: algunos ya manejan el idioma, otros parten de cero.'],efectos:['Percepción de la materia como un trámite más que como una habilidad relevante para su futuro profesional.','Resultados dispersos por la heterogeneidad de niveles dentro del mismo paralelo.','Posible bajo aprovechamiento real del idioma en su vida profesional posterior si la exigencia es baja.'],soluciones:['Niveles diferenciados según examen de ubicación al inicio del semestre.','Conectar el contenido del idioma con lectura técnica de informática para aumentar la relevancia percibida.','Evaluación continua en vez de un examen único de alto peso.']},
+  {sigla:'INF 141',nombre:'SISTEMAS DE GESTION',aprob:85,rep:12,aban:29,pctApr:67.5,pctRep:9.5,pctAban:23.0,total:126,area:'aplicada_practica',perfil:'alta_aprobacion',causas:['Contenido directamente aplicable que conecta con el interés vocacional de quien eligió informática.','Proyectos con resultado visible (una app, un sistema funcionando) que mantienen la motivación alta.','Posible exigencia más flexible al evaluar el resultado final más que el proceso paso a paso.'],efectos:['Buena experiencia práctica que se traduce en mayor confianza para enfrentar el mundo laboral.','Estudiantes llegan motivados a materias similares de semestres posteriores.','Riesgo de que la nota alta no siempre refleje dominio técnico profundo si se evalúa solo el producto final.'],soluciones:['Mantener el enfoque de proyecto aplicado, que parece funcionar bien.','Agregar una breve evaluación técnica individual para verificar comprensión, no solo el resultado del grupo.','Usar los mejores proyectos como ejemplo o portafolio institucional de la carrera.']},
+  {sigla:'INF 142',nombre:'FUNDAMENTOS DIGITALES',aprob:99,rep:31,aban:43,pctApr:57.2,pctRep:17.9,pctAban:24.9,total:173,area:'informatica_general',perfil:'intermedio',causas:['Variación en la exigencia entre paralelos del mismo curso según el docente asignado.','Heterogeneidad de nivel previo entre estudiantes del mismo semestre.','Posible bajo control de asistencia que permite acumular atraso sin corrección oportuna.'],efectos:['Resultados dispersos entre paralelos que generan percepción de inequidad entre estudiantes.','Algunos estudiantes necesitan más de un intento para aprobar, retrasando su malla curricular.','Nivel desigual de preparación al llegar a materias posteriores que dependen de este contenido.'],soluciones:['Homologar criterios de evaluación entre los distintos paralelos de la materia.','Diagnóstico de nivel al inicio del semestre para identificar quién necesita apoyo adicional.','Seguimiento de asistencia con alertas tempranas ante ausencias reiteradas.']},
+  {sigla:'INF 143',nombre:'TALLER DE PROGRAMACION',aprob:73,rep:29,aban:55,pctApr:46.5,pctRep:18.5,pctAban:35.0,total:157,area:'aplicada_practica',perfil:'intermedio',causas:['Variación en la dificultad real del proyecto según el tema elegido por cada grupo.','Posible bajo control del docente sobre la distribución real del trabajo dentro de cada equipo.','Brecha entre estudiantes con experiencia previa programando y quienes recién la están desarrollando.'],efectos:['Algunos estudiantes terminan cargando el trabajo de compañeros menos comprometidos.','Calificaciones que no siempre reflejan el aprendizaje individual real.','Desigualdad de preparación al llegar a materias posteriores que asumen experiencia práctica similar.'],soluciones:['Evaluación individual complementaria (entrevista técnica corta o bitácora personal) además de la nota grupal.','Rúbricas claras y públicas desde el inicio del semestre.','Nivelación rápida para quienes llegan con menos experiencia en programación.']},
+  {sigla:'INF 144',nombre:'LOGICA PARA LA CIENCIA DE LA COMPUTACION',aprob:78,rep:43,aban:51,pctApr:45.3,pctRep:25.0,pctAban:29.6,total:172,area:'informatica_general',perfil:'intermedio',causas:['Variación en la exigencia entre paralelos del mismo curso según el docente asignado.','Heterogeneidad de nivel previo entre estudiantes del mismo semestre.','Posible bajo control de asistencia que permite acumular atraso sin corrección oportuna.'],efectos:['Resultados dispersos entre paralelos que generan percepción de inequidad entre estudiantes.','Algunos estudiantes necesitan más de un intento para aprobar, retrasando su malla curricular.','Nivel desigual de preparación al llegar a materias posteriores que dependen de este contenido.'],soluciones:['Homologar criterios de evaluación entre los distintos paralelos de la materia.','Diagnóstico de nivel al inicio del semestre para identificar quién necesita apoyo adicional.','Seguimiento de asistencia con alertas tempranas ante ausencias reiteradas.']},
+  {sigla:'EST 145',nombre:'ESTADISTICA II',aprob:104,rep:68,aban:105,pctApr:37.5,pctRep:24.5,pctAban:37.9,total:277,area:'matematica',perfil:'intermedio',causas:['Carga horaria competida con otras materias del mismo nivel de dificultad.','Variación en la exigencia entre paralelos según el docente asignado.','Estudiantes que ya repiten la materia y arrastran vacíos de gestiones anteriores.'],efectos:['Resultados dispersos entre paralelos, generando percepción de inequidad.','Algunos estudiantes acumulan más de un intento antes de aprobar, retrasando su malla.','Nivel desigual de preparación al llegar a materias posteriores que dependen de esta.'],soluciones:['Homologar criterios de evaluación entre paralelos de la misma materia.','Identificar y apoyar a tiempo a quienes ya repiten la materia más de una vez.','Reforzar contenidos básicos al inicio del semestre antes de avanzar a temas nuevos.']},
+  {sigla:'INF 151',nombre:'SISTEMAS OPERATIVOS',aprob:38,rep:8,aban:17,pctApr:60.3,pctRep:12.7,pctAban:27.0,total:63,area:'informatica_general',perfil:'alta_aprobacion',causas:['Contenido aplicado y de interés directo para la vocación del estudiante de informática.','Buen acompañamiento docente con prácticas guiadas y retroalimentación frecuente.','Menor carga de prerrequisitos acumulados comparado con materias troncales más exigentes.'],efectos:['Buena base de conocimiento que facilita el tránsito a materias posteriores relacionadas.','Mayor motivación y permanencia en la carrera tras una experiencia académica positiva.','Sirve como punto de referencia de buenas prácticas docentes dentro del plan de estudios.'],soluciones:['Documentar y compartir las prácticas docentes que funcionan bien en esta materia.','Mantener el formato actual de evaluación, que parece estar dando buenos resultados.','Usarla como modelo de referencia para la revisión curricular de materias con peor desempeño.']},
+  {sigla:'INF 152',nombre:'SISTEMAS DE INFORMACION GERENCIAL',aprob:98,rep:2,aban:10,pctApr:89.1,pctRep:1.8,pctAban:9.1,total:110,area:'aplicada_practica',perfil:'alta_aprobacion',causas:['Contenido directamente aplicable que conecta con el interés vocacional de quien eligió informática.','Proyectos con resultado visible (una app, un sistema funcionando) que mantienen la motivación alta.','Posible exigencia más flexible al evaluar el resultado final más que el proceso paso a paso.'],efectos:['Buena experiencia práctica que se traduce en mayor confianza para enfrentar el mundo laboral.','Estudiantes llegan motivados a materias similares de semestres posteriores.','Riesgo de que la nota alta no siempre refleje dominio técnico profundo si se evalúa solo el producto final.'],soluciones:['Mantener el enfoque de proyecto aplicado, que parece funcionar bien.','Agregar una breve evaluación técnica individual para verificar comprensión, no solo el resultado del grupo.','Usar los mejores proyectos como ejemplo o portafolio institucional de la carrera.']},
+  {sigla:'INF 153',nombre:'ASSEMBLER',aprob:103,rep:9,aban:29,pctApr:73.0,pctRep:6.4,pctAban:20.6,total:141,area:'informatica_general',perfil:'alta_aprobacion',causas:['Contenido aplicado y de interés directo para la vocación del estudiante de informática.','Buen acompañamiento docente con prácticas guiadas y retroalimentación frecuente.','Menor carga de prerrequisitos acumulados comparado con materias troncales más exigentes.'],efectos:['Buena base de conocimiento que facilita el tránsito a materias posteriores relacionadas.','Mayor motivación y permanencia en la carrera tras una experiencia académica positiva.','Sirve como punto de referencia de buenas prácticas docentes dentro del plan de estudios.'],soluciones:['Documentar y compartir las prácticas docentes que funcionan bien en esta materia.','Mantener el formato actual de evaluación, que parece estar dando buenos resultados.','Usarla como modelo de referencia para la revisión curricular de materias con peor desempeño.']},
+  {sigla:'INF 154',nombre:'LENGUAJES FORMALES Y AUTOMATAS',aprob:65,rep:33,aban:66,pctApr:39.6,pctRep:20.1,pctAban:40.2,total:164,area:'informatica_general',perfil:'intermedio',causas:['Variación en la exigencia entre paralelos del mismo curso según el docente asignado.','Heterogeneidad de nivel previo entre estudiantes del mismo semestre.','Posible bajo control de asistencia que permite acumular atraso sin corrección oportuna.'],efectos:['Resultados dispersos entre paralelos que generan percepción de inequidad entre estudiantes.','Algunos estudiantes necesitan más de un intento para aprobar, retrasando su malla curricular.','Nivel desigual de preparación al llegar a materias posteriores que dependen de este contenido.'],soluciones:['Homologar criterios de evaluación entre los distintos paralelos de la materia.','Diagnóstico de nivel al inicio del semestre para identificar quién necesita apoyo adicional.','Seguimiento de asistencia con alertas tempranas ante ausencias reiteradas.']},
+  {sigla:'EST 155',nombre:'INVESTIGACION DE OPERACIONES I',aprob:53,rep:70,aban:75,pctApr:26.8,pctRep:35.4,pctAban:37.9,total:198,area:'matematica',perfil:'alta_reprobacion',causas:['Trampas y copia en exámenes que luego son detectadas y anuladas, generando reprobación administrativa.','Estudiantes llegan al examen sin haber resuelto suficientes ejercicios prácticos durante el semestre.','Posible desconexión entre lo enseñado en teoría y lo realmente evaluado en el examen.'],efectos:['Repetición de la materia consume cupos y genera congestión en paralelos siguientes.','Aumenta la frustración y el desgaste motivacional del estudiante en materias afines.','Retraso en el avance hacia materias que dependen directamente de este contenido.'],soluciones:['Mayor control y variantes de examen para reducir la copia.','Prácticas calificadas semanales que obliguen a resolver ejercicios de forma constante.','Sesiones de resolución de dudas (consultorio) antes de cada examen.']},
+  {sigla:'MAT 156',nombre:'ANALISIS NUMERICO',aprob:75,rep:2,aban:35,pctApr:67.0,pctRep:1.8,pctAban:31.2,total:112,area:'matematica',perfil:'alta_aprobacion',causas:['Contenido más aplicado o con ejemplos concretos que facilitan la comprensión frente a materias más abstractas.','Menor carga de prerrequisitos acumulados comparado con otras materias de matemática.','Buen acompañamiento docente con prácticas guiadas frecuentes.'],efectos:['Sirve como base sólida y motivadora antes de materias más exigentes.','Menor deserción asociada específicamente a esta materia.','Estudiantes llegan con más confianza a la siguiente materia matemática del plan.'],soluciones:['Documentar y replicar las prácticas docentes que funcionan bien aquí en materias con peor desempeño.','Mantener el formato de evaluación actual, que parece estar funcionando.','Usarla como modelo de referencia en la revisión curricular de otras materias del área.']},
+  {sigla:'INF 161',nombre:'DISENO Y ADMINISTRACION DE BASE DE DATOS',aprob:59,rep:32,aban:29,pctApr:49.2,pctRep:26.7,pctAban:24.2,total:120,area:'aplicada_practica',perfil:'intermedio',causas:['Variación en la dificultad real del proyecto según el tema elegido por cada grupo.','Posible bajo control del docente sobre la distribución real del trabajo dentro de cada equipo.','Brecha entre estudiantes con experiencia previa programando y quienes recién la están desarrollando.'],efectos:['Algunos estudiantes terminan cargando el trabajo de compañeros menos comprometidos.','Calificaciones que no siempre reflejan el aprendizaje individual real.','Desigualdad de preparación al llegar a materias posteriores que asumen experiencia práctica similar.'],soluciones:['Evaluación individual complementaria (entrevista técnica corta o bitácora personal) además de la nota grupal.','Rúbricas claras y públicas desde el inicio del semestre.','Nivelación rápida para quienes llegan con menos experiencia en programación.']},
+  {sigla:'INF 162',nombre:'ANALISIS  Y  DISEÑO  DE  SISTEMAS  DE  INFORMACION',aprob:74,rep:11,aban:26,pctApr:66.7,pctRep:9.9,pctAban:23.4,total:111,area:'informatica_general',perfil:'alta_aprobacion',causas:['Contenido aplicado y de interés directo para la vocación del estudiante de informática.','Buen acompañamiento docente con prácticas guiadas y retroalimentación frecuente.','Menor carga de prerrequisitos acumulados comparado con materias troncales más exigentes.'],efectos:['Buena base de conocimiento que facilita el tránsito a materias posteriores relacionadas.','Mayor motivación y permanencia en la carrera tras una experiencia académica positiva.','Sirve como punto de referencia de buenas prácticas docentes dentro del plan de estudios.'],soluciones:['Documentar y compartir las prácticas docentes que funcionan bien en esta materia.','Mantener el formato actual de evaluación, que parece estar dando buenos resultados.','Usarla como modelo de referencia para la revisión curricular de materias con peor desempeño.']},
+  {sigla:'INF 163',nombre:'INGENIERIA DE SOFTWARE',aprob:54,rep:14,aban:50,pctApr:45.8,pctRep:11.9,pctAban:42.4,total:118,area:'aplicada_practica',perfil:'intermedio',causas:['Variación en la dificultad real del proyecto según el tema elegido por cada grupo.','Posible bajo control del docente sobre la distribución real del trabajo dentro de cada equipo.','Brecha entre estudiantes con experiencia previa programando y quienes recién la están desarrollando.'],efectos:['Algunos estudiantes terminan cargando el trabajo de compañeros menos comprometidos.','Calificaciones que no siempre reflejan el aprendizaje individual real.','Desigualdad de preparación al llegar a materias posteriores que asumen experiencia práctica similar.'],soluciones:['Evaluación individual complementaria (entrevista técnica corta o bitácora personal) además de la nota grupal.','Rúbricas claras y públicas desde el inicio del semestre.','Nivelación rápida para quienes llegan con menos experiencia en programación.']},
+  {sigla:'INF 164',nombre:'TEORIA DE LA INFORMACION Y CODIFICACION',aprob:50,rep:18,aban:40,pctApr:46.3,pctRep:16.7,pctAban:37.0,total:108,area:'informatica_general',perfil:'intermedio',causas:['Variación en la exigencia entre paralelos del mismo curso según el docente asignado.','Heterogeneidad de nivel previo entre estudiantes del mismo semestre.','Posible bajo control de asistencia que permite acumular atraso sin corrección oportuna.'],efectos:['Resultados dispersos entre paralelos que generan percepción de inequidad entre estudiantes.','Algunos estudiantes necesitan más de un intento para aprobar, retrasando su malla curricular.','Nivel desigual de preparación al llegar a materias posteriores que dependen de este contenido.'],soluciones:['Homologar criterios de evaluación entre los distintos paralelos de la materia.','Diagnóstico de nivel al inicio del semestre para identificar quién necesita apoyo adicional.','Seguimiento de asistencia con alertas tempranas ante ausencias reiteradas.']},
+  {sigla:'EST 165',nombre:'INVESTIGACION DE OPERACIONES II',aprob:42,rep:53,aban:59,pctApr:27.3,pctRep:34.4,pctAban:38.3,total:154,area:'matematica',perfil:'intermedio',causas:['Carga horaria competida con otras materias del mismo nivel de dificultad.','Variación en la exigencia entre paralelos según el docente asignado.','Estudiantes que ya repiten la materia y arrastran vacíos de gestiones anteriores.'],efectos:['Resultados dispersos entre paralelos, generando percepción de inequidad.','Algunos estudiantes acumulan más de un intento antes de aprobar, retrasando su malla.','Nivel desigual de preparación al llegar a materias posteriores que dependen de esta.'],soluciones:['Homologar criterios de evaluación entre paralelos de la misma materia.','Identificar y apoyar a tiempo a quienes ya repiten la materia más de una vez.','Reforzar contenidos básicos al inicio del semestre antes de avanzar a temas nuevos.']},
+  {sigla:'INF 166',nombre:'INFORMATICA Y SOCIEDAD',aprob:85,rep:16,aban:28,pctApr:65.9,pctRep:12.4,pctAban:21.7,total:129,area:'informatica_general',perfil:'alta_aprobacion',causas:['Contenido aplicado y de interés directo para la vocación del estudiante de informática.','Buen acompañamiento docente con prácticas guiadas y retroalimentación frecuente.','Menor carga de prerrequisitos acumulados comparado con materias troncales más exigentes.'],efectos:['Buena base de conocimiento que facilita el tránsito a materias posteriores relacionadas.','Mayor motivación y permanencia en la carrera tras una experiencia académica positiva.','Sirve como punto de referencia de buenas prácticas docentes dentro del plan de estudios.'],soluciones:['Documentar y compartir las prácticas docentes que funcionan bien en esta materia.','Mantener el formato actual de evaluación, que parece estar dando buenos resultados.','Usarla como modelo de referencia para la revisión curricular de materias con peor desempeño.']},
+  {sigla:'INF 271',nombre:'TEORIA DE SISTEMAS Y MODELOS',aprob:27,rep:19,aban:31,pctApr:35.1,pctRep:24.7,pctAban:40.2,total:77,area:'informatica_general',perfil:'intermedio',causas:['Variación en la exigencia entre paralelos del mismo curso según el docente asignado.','Heterogeneidad de nivel previo entre estudiantes del mismo semestre.','Posible bajo control de asistencia que permite acumular atraso sin corrección oportuna.'],efectos:['Resultados dispersos entre paralelos que generan percepción de inequidad entre estudiantes.','Algunos estudiantes necesitan más de un intento para aprobar, retrasando su malla curricular.','Nivel desigual de preparación al llegar a materias posteriores que dependen de este contenido.'],soluciones:['Homologar criterios de evaluación entre los distintos paralelos de la materia.','Diagnóstico de nivel al inicio del semestre para identificar quién necesita apoyo adicional.','Seguimiento de asistencia con alertas tempranas ante ausencias reiteradas.']},
+  {sigla:'INF 272',nombre:'TALLER DE BASE DE DATOS',aprob:59,rep:38,aban:69,pctApr:35.5,pctRep:22.9,pctAban:41.6,total:166,area:'aplicada_practica',perfil:'intermedio',causas:['Variación en la dificultad real del proyecto según el tema elegido por cada grupo.','Posible bajo control del docente sobre la distribución real del trabajo dentro de cada equipo.','Brecha entre estudiantes con experiencia previa programando y quienes recién la están desarrollando.'],efectos:['Algunos estudiantes terminan cargando el trabajo de compañeros menos comprometidos.','Calificaciones que no siempre reflejan el aprendizaje individual real.','Desigualdad de preparación al llegar a materias posteriores que asumen experiencia práctica similar.'],soluciones:['Evaluación individual complementaria (entrevista técnica corta o bitácora personal) además de la nota grupal.','Rúbricas claras y públicas desde el inicio del semestre.','Nivelación rápida para quienes llegan con menos experiencia en programación.']},
+  {sigla:'INF 273',nombre:'TELEMATICA',aprob:83,rep:17,aban:32,pctApr:62.9,pctRep:12.9,pctAban:24.2,total:132,area:'informatica_general',perfil:'alta_aprobacion',causas:['Contenido aplicado y de interés directo para la vocación del estudiante de informática.','Buen acompañamiento docente con prácticas guiadas y retroalimentación frecuente.','Menor carga de prerrequisitos acumulados comparado con materias troncales más exigentes.'],efectos:['Buena base de conocimiento que facilita el tránsito a materias posteriores relacionadas.','Mayor motivación y permanencia en la carrera tras una experiencia académica positiva.','Sirve como punto de referencia de buenas prácticas docentes dentro del plan de estudios.'],soluciones:['Documentar y compartir las prácticas docentes que funcionan bien en esta materia.','Mantener el formato actual de evaluación, que parece estar dando buenos resultados.','Usarla como modelo de referencia para la revisión curricular de materias con peor desempeño.']},
+  {sigla:'LAB 273',nombre:'LABORATORIO DE INF 273',aprob:45,rep:44,aban:34,pctApr:36.6,pctRep:35.8,pctAban:27.6,total:123,area:'laboratorio',perfil:'alta_reprobacion',causas:['Posible desconexión entre los temas de mayor peso en el examen y los más enfatizados en clase.','Trampas o copia que, al ser detectadas, generan anulación y reprobación directa.','Estudiantes que llegan al examen sin haber practicado lo suficiente durante el semestre.'],efectos:['Repetición de la materia que consume cupos y genera congestión en los paralelos del siguiente período.','Desgaste motivacional que se traslada a materias relacionadas del mismo semestre.','Percepción de inconsistencia entre lo enseñado y lo evaluado, lo que reduce la confianza en el curso.'],soluciones:['Alinear explícitamente el contenido de clase con los temas de evaluación, comunicándolo con anticipación.','Mayor control y variantes de examen para reducir la copia.','Prácticas calificadas distribuidas en el semestre en vez de pocos exámenes de alto peso.']},
+  {sigla:'INF 281',nombre:'TALLER DE SISTEMAS DE INFORMACION',aprob:126,rep:9,aban:64,pctApr:63.3,pctRep:4.5,pctAban:32.2,total:199,area:'aplicada_practica',perfil:'alta_aprobacion',causas:['Contenido directamente aplicable que conecta con el interés vocacional de quien eligió informática.','Proyectos con resultado visible (una app, un sistema funcionando) que mantienen la motivación alta.','Posible exigencia más flexible al evaluar el resultado final más que el proceso paso a paso.'],efectos:['Buena experiencia práctica que se traduce en mayor confianza para enfrentar el mundo laboral.','Estudiantes llegan motivados a materias similares de semestres posteriores.','Riesgo de que la nota alta no siempre refleje dominio técnico profundo si se evalúa solo el producto final.'],soluciones:['Mantener el enfoque de proyecto aplicado, que parece funcionar bien.','Agregar una breve evaluación técnica individual para verificar comprensión, no solo el resultado del grupo.','Usar los mejores proyectos como ejemplo o portafolio institucional de la carrera.']},
+  {sigla:'INF 282',nombre:'ESPECIFICACIONES FORMALES Y VERIFICACION',aprob:73,rep:18,aban:18,pctApr:67.0,pctRep:16.5,pctAban:16.5,total:109,area:'informatica_general',perfil:'alta_aprobacion',causas:['Contenido aplicado y de interés directo para la vocación del estudiante de informática.','Buen acompañamiento docente con prácticas guiadas y retroalimentación frecuente.','Menor carga de prerrequisitos acumulados comparado con materias troncales más exigentes.'],efectos:['Buena base de conocimiento que facilita el tránsito a materias posteriores relacionadas.','Mayor motivación y permanencia en la carrera tras una experiencia académica positiva.','Sirve como punto de referencia de buenas prácticas docentes dentro del plan de estudios.'],soluciones:['Documentar y compartir las prácticas docentes que funcionan bien en esta materia.','Mantener el formato actual de evaluación, que parece estar dando buenos resultados.','Usarla como modelo de referencia para la revisión curricular de materias con peor desempeño.']},
+  {sigla:'INF 391',nombre:'SIMULACION DE SISTEMAS',aprob:77,rep:2,aban:20,pctApr:77.8,pctRep:2.0,pctAban:20.2,total:99,area:'informatica_general',perfil:'alta_aprobacion',causas:['Contenido aplicado y de interés directo para la vocación del estudiante de informática.','Buen acompañamiento docente con prácticas guiadas y retroalimentación frecuente.','Menor carga de prerrequisitos acumulados comparado con materias troncales más exigentes.'],efectos:['Buena base de conocimiento que facilita el tránsito a materias posteriores relacionadas.','Mayor motivación y permanencia en la carrera tras una experiencia académica positiva.','Sirve como punto de referencia de buenas prácticas docentes dentro del plan de estudios.'],soluciones:['Documentar y compartir las prácticas docentes que funcionan bien en esta materia.','Mantener el formato actual de evaluación, que parece estar dando buenos resultados.','Usarla como modelo de referencia para la revisión curricular de materias con peor desempeño.']},
+  {sigla:'INF 398',nombre:'TALLER DE LICENCIATURA I',aprob:66,rep:3,aban:67,pctApr:48.5,pctRep:2.2,pctAban:49.3,total:136,area:'tesis',perfil:'intermedio',causas:['Variación en la exigencia entre paralelos del mismo curso según el docente asignado.','Heterogeneidad de nivel previo entre estudiantes del mismo semestre.','Posible bajo control de asistencia que permite acumular atraso sin corrección oportuna.'],efectos:['Resultados dispersos entre paralelos que generan percepción de inequidad entre estudiantes.','Algunos estudiantes necesitan más de un intento para aprobar, retrasando su malla curricular.','Nivel desigual de preparación al llegar a materias posteriores que dependen de este contenido.'],soluciones:['Homologar criterios de evaluación entre los distintos paralelos de la materia.','Diagnóstico de nivel al inicio del semestre para identificar quién necesita apoyo adicional.','Seguimiento de asistencia con alertas tempranas ante ausencias reiteradas.']},
+  {sigla:'INF 399',nombre:'TALLER DE LICENCIATURA II',aprob:64,rep:0,aban:202,pctApr:24.1,pctRep:0.0,pctAban:75.9,total:266,area:'tesis',perfil:'alto_abandono',causas:['Estudiantes que se inscriben sin haber definido un tema de tesis o proyecto concreto.','Dependencia de la disponibilidad de un tutor o asesor, que puede generar demoras fuera del control del estudiante.','Estudiantes que ya están trabajando a tiempo completo y postergan indefinidamente la entrega final.'],efectos:['Es una de las principales causas de que estudiantes con todas las materias aprobadas no se titulen a tiempo.','Acumulación de estudiantes \'egresados sin título\' que arrastran este taller por varios años.','Pérdida de continuidad: entre más tiempo pasa, más difícil retomar el tema de tesis.'],soluciones:['Asignación temprana y obligatoria de tutor desde el semestre anterior al taller.','Hitos de avance parcial evaluados cada cierto tiempo, no solo la entrega final.','Modalidades alternativas de titulación (proyecto aplicado, pasantía) para estudiantes que ya trabajan.']},
+  {sigla:'INF 311',nombre:'PROTOCOLOS DE COMUNICACION',aprob:19,rep:1,aban:4,pctApr:79.2,pctRep:4.2,pctAban:16.7,total:24,area:'informatica_general',perfil:'alta_aprobacion',causas:['Contenido aplicado y de interés directo para la vocación del estudiante de informática.','Buen acompañamiento docente con prácticas guiadas y retroalimentación frecuente.','Menor carga de prerrequisitos acumulados comparado con materias troncales más exigentes.'],efectos:['Buena base de conocimiento que facilita el tránsito a materias posteriores relacionadas.','Mayor motivación y permanencia en la carrera tras una experiencia académica positiva.','Sirve como punto de referencia de buenas prácticas docentes dentro del plan de estudios.'],soluciones:['Documentar y compartir las prácticas docentes que funcionan bien en esta materia.','Mantener el formato actual de evaluación, que parece estar dando buenos resultados.','Usarla como modelo de referencia para la revisión curricular de materias con peor desempeño.']},
+  {sigla:'INF 314',nombre:'AUDITORIA INFORMATICA',aprob:12,rep:3,aban:9,pctApr:50.0,pctRep:12.5,pctAban:37.5,total:24,area:'informatica_general',perfil:'intermedio',causas:['Variación en la exigencia entre paralelos del mismo curso según el docente asignado.','Heterogeneidad de nivel previo entre estudiantes del mismo semestre.','Posible bajo control de asistencia que permite acumular atraso sin corrección oportuna.'],efectos:['Resultados dispersos entre paralelos que generan percepción de inequidad entre estudiantes.','Algunos estudiantes necesitan más de un intento para aprobar, retrasando su malla curricular.','Nivel desigual de preparación al llegar a materias posteriores que dependen de este contenido.'],soluciones:['Homologar criterios de evaluación entre los distintos paralelos de la materia.','Diagnóstico de nivel al inicio del semestre para identificar quién necesita apoyo adicional.','Seguimiento de asistencia con alertas tempranas ante ausencias reiteradas.']},
+  {sigla:'INF 315',nombre:'PLANIFICACION Y SEGURIDAD DE LOS SISTEMAS INFORMATICOS',aprob:56,rep:3,aban:7,pctApr:84.8,pctRep:4.5,pctAban:10.6,total:66,area:'informatica_general',perfil:'alta_aprobacion',causas:['Contenido aplicado y de interés directo para la vocación del estudiante de informática.','Buen acompañamiento docente con prácticas guiadas y retroalimentación frecuente.','Menor carga de prerrequisitos acumulados comparado con materias troncales más exigentes.'],efectos:['Buena base de conocimiento que facilita el tránsito a materias posteriores relacionadas.','Mayor motivación y permanencia en la carrera tras una experiencia académica positiva.','Sirve como punto de referencia de buenas prácticas docentes dentro del plan de estudios.'],soluciones:['Documentar y compartir las prácticas docentes que funcionan bien en esta materia.','Mantener el formato actual de evaluación, que parece estar dando buenos resultados.','Usarla como modelo de referencia para la revisión curricular de materias con peor desempeño.']},
+  {sigla:'INF 316',nombre:'SISTEMAS DE INFORMACION GERENCIAL II',aprob:57,rep:6,aban:16,pctApr:72.2,pctRep:7.6,pctAban:20.2,total:79,area:'aplicada_practica',perfil:'alta_aprobacion',causas:['Contenido directamente aplicable que conecta con el interés vocacional de quien eligió informática.','Proyectos con resultado visible (una app, un sistema funcionando) que mantienen la motivación alta.','Posible exigencia más flexible al evaluar el resultado final más que el proceso paso a paso.'],efectos:['Buena experiencia práctica que se traduce en mayor confianza para enfrentar el mundo laboral.','Estudiantes llegan motivados a materias similares de semestres posteriores.','Riesgo de que la nota alta no siempre refleje dominio técnico profundo si se evalúa solo el producto final.'],soluciones:['Mantener el enfoque de proyecto aplicado, que parece funcionar bien.','Agregar una breve evaluación técnica individual para verificar comprensión, no solo el resultado del grupo.','Usar los mejores proyectos como ejemplo o portafolio institucional de la carrera.']},
+  {sigla:'INF 319',nombre:'PROGRAMACION FUNCIONAL',aprob:45,rep:10,aban:9,pctApr:70.3,pctRep:15.6,pctAban:14.1,total:64,area:'aplicada_practica',perfil:'alta_aprobacion',causas:['Contenido directamente aplicable que conecta con el interés vocacional de quien eligió informática.','Proyectos con resultado visible (una app, un sistema funcionando) que mantienen la motivación alta.','Posible exigencia más flexible al evaluar el resultado final más que el proceso paso a paso.'],efectos:['Buena experiencia práctica que se traduce en mayor confianza para enfrentar el mundo laboral.','Estudiantes llegan motivados a materias similares de semestres posteriores.','Riesgo de que la nota alta no siempre refleje dominio técnico profundo si se evalúa solo el producto final.'],soluciones:['Mantener el enfoque de proyecto aplicado, que parece funcionar bien.','Agregar una breve evaluación técnica individual para verificar comprensión, no solo el resultado del grupo.','Usar los mejores proyectos como ejemplo o portafolio institucional de la carrera.']},
+  {sigla:'INF 320',nombre:'PROGRAMACION LOGICA',aprob:38,rep:6,aban:12,pctApr:67.8,pctRep:10.7,pctAban:21.4,total:56,area:'aplicada_practica',perfil:'alta_aprobacion',causas:['Contenido directamente aplicable que conecta con el interés vocacional de quien eligió informática.','Proyectos con resultado visible (una app, un sistema funcionando) que mantienen la motivación alta.','Posible exigencia más flexible al evaluar el resultado final más que el proceso paso a paso.'],efectos:['Buena experiencia práctica que se traduce en mayor confianza para enfrentar el mundo laboral.','Estudiantes llegan motivados a materias similares de semestres posteriores.','Riesgo de que la nota alta no siempre refleje dominio técnico profundo si se evalúa solo el producto final.'],soluciones:['Mantener el enfoque de proyecto aplicado, que parece funcionar bien.','Agregar una breve evaluación técnica individual para verificar comprensión, no solo el resultado del grupo.','Usar los mejores proyectos como ejemplo o portafolio institucional de la carrera.']},
+  {sigla:'INF 323',nombre:'PROGRAMACION GRAFICA',aprob:16,rep:0,aban:8,pctApr:66.7,pctRep:0.0,pctAban:33.3,total:24,area:'aplicada_practica',perfil:'alta_aprobacion',causas:['Contenido directamente aplicable que conecta con el interés vocacional de quien eligió informática.','Proyectos con resultado visible (una app, un sistema funcionando) que mantienen la motivación alta.','Posible exigencia más flexible al evaluar el resultado final más que el proceso paso a paso.'],efectos:['Buena experiencia práctica que se traduce en mayor confianza para enfrentar el mundo laboral.','Estudiantes llegan motivados a materias similares de semestres posteriores.','Riesgo de que la nota alta no siempre refleje dominio técnico profundo si se evalúa solo el producto final.'],soluciones:['Mantener el enfoque de proyecto aplicado, que parece funcionar bien.','Agregar una breve evaluación técnica individual para verificar comprensión, no solo el resultado del grupo.','Usar los mejores proyectos como ejemplo o portafolio institucional de la carrera.']},
+  {sigla:'INF 324',nombre:'PROGRAMACION MULTIMEDIAL',aprob:19,rep:8,aban:6,pctApr:57.6,pctRep:24.2,pctAban:18.2,total:33,area:'aplicada_practica',perfil:'intermedio',causas:['Variación en la dificultad real del proyecto según el tema elegido por cada grupo.','Posible bajo control del docente sobre la distribución real del trabajo dentro de cada equipo.','Brecha entre estudiantes con experiencia previa programando y quienes recién la están desarrollando.'],efectos:['Algunos estudiantes terminan cargando el trabajo de compañeros menos comprometidos.','Calificaciones que no siempre reflejan el aprendizaje individual real.','Desigualdad de preparación al llegar a materias posteriores que asumen experiencia práctica similar.'],soluciones:['Evaluación individual complementaria (entrevista técnica corta o bitácora personal) además de la nota grupal.','Rúbricas claras y públicas desde el inicio del semestre.','Nivelación rápida para quienes llegan con menos experiencia en programación.']},
+  {sigla:'INF 329',nombre:'IDIOMAS II',aprob:29,rep:5,aban:17,pctApr:56.9,pctRep:9.8,pctAban:33.3,total:51,area:'informatica_general',perfil:'intermedio',causas:['Variación en la exigencia entre paralelos del mismo curso según el docente asignado.','Heterogeneidad de nivel previo entre estudiantes del mismo semestre.','Posible bajo control de asistencia que permite acumular atraso sin corrección oportuna.'],efectos:['Resultados dispersos entre paralelos que generan percepción de inequidad entre estudiantes.','Algunos estudiantes necesitan más de un intento para aprobar, retrasando su malla curricular.','Nivel desigual de preparación al llegar a materias posteriores que dependen de este contenido.'],soluciones:['Homologar criterios de evaluación entre los distintos paralelos de la materia.','Diagnóstico de nivel al inicio del semestre para identificar quién necesita apoyo adicional.','Seguimiento de asistencia con alertas tempranas ante ausencias reiteradas.']},
+  {sigla:'INF 332',nombre:'ECONOMIA',aprob:40,rep:3,aban:9,pctApr:76.9,pctRep:5.8,pctAban:17.3,total:52,area:'informatica_general',perfil:'alta_aprobacion',causas:['Contenido aplicado y de interés directo para la vocación del estudiante de informática.','Buen acompañamiento docente con prácticas guiadas y retroalimentación frecuente.','Menor carga de prerrequisitos acumulados comparado con materias troncales más exigentes.'],efectos:['Buena base de conocimiento que facilita el tránsito a materias posteriores relacionadas.','Mayor motivación y permanencia en la carrera tras una experiencia académica positiva.','Sirve como punto de referencia de buenas prácticas docentes dentro del plan de estudios.'],soluciones:['Documentar y compartir las prácticas docentes que funcionan bien en esta materia.','Mantener el formato actual de evaluación, que parece estar dando buenos resultados.','Usarla como modelo de referencia para la revisión curricular de materias con peor desempeño.']},
+  {sigla:'INF 333',nombre:'PREPARACION Y EVALUACION DE PROYECTOS I',aprob:16,rep:9,aban:11,pctApr:44.4,pctRep:25.0,pctAban:30.6,total:36,area:'informatica_general',perfil:'intermedio',causas:['Variación en la exigencia entre paralelos del mismo curso según el docente asignado.','Heterogeneidad de nivel previo entre estudiantes del mismo semestre.','Posible bajo control de asistencia que permite acumular atraso sin corrección oportuna.'],efectos:['Resultados dispersos entre paralelos que generan percepción de inequidad entre estudiantes.','Algunos estudiantes necesitan más de un intento para aprobar, retrasando su malla curricular.','Nivel desigual de preparación al llegar a materias posteriores que dependen de este contenido.'],soluciones:['Homologar criterios de evaluación entre los distintos paralelos de la materia.','Diagnóstico de nivel al inicio del semestre para identificar quién necesita apoyo adicional.','Seguimiento de asistencia con alertas tempranas ante ausencias reiteradas.']},
+  {sigla:'INF 336',nombre:'TEORIA GENERAL DE SISTEMAS',aprob:15,rep:6,aban:5,pctApr:57.7,pctRep:23.1,pctAban:19.2,total:26,area:'informatica_general',perfil:'intermedio',causas:['Variación en la exigencia entre paralelos del mismo curso según el docente asignado.','Heterogeneidad de nivel previo entre estudiantes del mismo semestre.','Posible bajo control de asistencia que permite acumular atraso sin corrección oportuna.'],efectos:['Resultados dispersos entre paralelos que generan percepción de inequidad entre estudiantes.','Algunos estudiantes necesitan más de un intento para aprobar, retrasando su malla curricular.','Nivel desigual de preparación al llegar a materias posteriores que dependen de este contenido.'],soluciones:['Homologar criterios de evaluación entre los distintos paralelos de la materia.','Diagnóstico de nivel al inicio del semestre para identificar quién necesita apoyo adicional.','Seguimiento de asistencia con alertas tempranas ante ausencias reiteradas.']},
+  {sigla:'INF 340',nombre:'ARQUITECTURA DE COMPUTADORAS Y PROCESAMIENTO EN PARALELO',aprob:1,rep:0,aban:0,pctApr:100.0,pctRep:0.0,pctAban:0.0,total:1,area:'informatica_general',perfil:'alta_aprobacion',causas:['Contenido aplicado y de interés directo para la vocación del estudiante de informática.','Buen acompañamiento docente con prácticas guiadas y retroalimentación frecuente.','Menor carga de prerrequisitos acumulados comparado con materias troncales más exigentes.'],efectos:['Buena base de conocimiento que facilita el tránsito a materias posteriores relacionadas.','Mayor motivación y permanencia en la carrera tras una experiencia académica positiva.','Sirve como punto de referencia de buenas prácticas docentes dentro del plan de estudios.'],soluciones:['Documentar y compartir las prácticas docentes que funcionan bien en esta materia.','Mantener el formato actual de evaluación, que parece estar dando buenos resultados.','Usarla como modelo de referencia para la revisión curricular de materias con peor desempeño.']},
+  {sigla:'INF 351',nombre:'SISTEMAS EXPERTOS',aprob:30,rep:0,aban:18,pctApr:62.5,pctRep:0.0,pctAban:37.5,total:48,area:'avanzada_teorica',perfil:'alta_aprobacion',causas:['Contenido aplicado y de interés directo para la vocación del estudiante de informática.','Buen acompañamiento docente con prácticas guiadas y retroalimentación frecuente.','Menor carga de prerrequisitos acumulados comparado con materias troncales más exigentes.'],efectos:['Buena base de conocimiento que facilita el tránsito a materias posteriores relacionadas.','Mayor motivación y permanencia en la carrera tras una experiencia académica positiva.','Sirve como punto de referencia de buenas prácticas docentes dentro del plan de estudios.'],soluciones:['Documentar y compartir las prácticas docentes que funcionan bien en esta materia.','Mantener el formato actual de evaluación, que parece estar dando buenos resultados.','Usarla como modelo de referencia para la revisión curricular de materias con peor desempeño.']},
+  {sigla:'INF 354',nombre:'INTELIGENCIA ARTIFICIAL',aprob:11,rep:1,aban:20,pctApr:34.4,pctRep:3.1,pctAban:62.5,total:32,area:'avanzada_teorica',perfil:'alto_abandono',causas:['Materia electiva o de semestres altos que compite directamente con la elaboración de la tesis o el trabajo del estudiante.','Contenido de frontera (IA, robótica, computabilidad) que exige una base matemática y de programación ya consolidada.','Grupos pequeños donde la ausencia de pocos estudiantes representa un porcentaje de abandono muy alto.'],efectos:['Estudiantes que llegan a estas materias en una etapa avanzada y ya priorizan terminar la carrera por otras vías.','Posible pérdida de interés en líneas de especialización de vanguardia si la primera experiencia es negativa.','Estadística de abandono puede estar inflada por el tamaño pequeño de la muestra (pocos inscritos).'],soluciones:['Verificar el nivel de prerrequisitos efectivamente exigido antes de inscribir la materia.','Flexibilizar el cronograma para estudiantes que cursan junto con su taller de tesis.','Proyectos aplicados y de interés actual (ej. proyectos con datos reales) para sostener la motivación.']},
+  {sigla:'INF 360',nombre:'COMPUTABILIDAD Y COMPLEJIDAD ALGORITMICA',aprob:8,rep:0,aban:4,pctApr:66.7,pctRep:0.0,pctAban:33.3,total:12,area:'avanzada_teorica',perfil:'alta_aprobacion',causas:['Contenido aplicado y de interés directo para la vocación del estudiante de informática.','Buen acompañamiento docente con prácticas guiadas y retroalimentación frecuente.','Menor carga de prerrequisitos acumulados comparado con materias troncales más exigentes.'],efectos:['Buena base de conocimiento que facilita el tránsito a materias posteriores relacionadas.','Mayor motivación y permanencia en la carrera tras una experiencia académica positiva.','Sirve como punto de referencia de buenas prácticas docentes dentro del plan de estudios.'],soluciones:['Documentar y compartir las prácticas docentes que funcionan bien en esta materia.','Mantener el formato actual de evaluación, que parece estar dando buenos resultados.','Usarla como modelo de referencia para la revisión curricular de materias con peor desempeño.']},
+  {sigla:'INF 361',nombre:'DISEÑO Y ANALISIS DE ALGORITMOS I',aprob:2,rep:0,aban:4,pctApr:33.3,pctRep:0.0,pctAban:66.7,total:6,area:'avanzada_teorica',perfil:'alto_abandono',causas:['Materia electiva o de semestres altos que compite directamente con la elaboración de la tesis o el trabajo del estudiante.','Contenido de frontera (IA, robótica, computabilidad) que exige una base matemática y de programación ya consolidada.','Grupos pequeños donde la ausencia de pocos estudiantes representa un porcentaje de abandono muy alto.'],efectos:['Estudiantes que llegan a estas materias en una etapa avanzada y ya priorizan terminar la carrera por otras vías.','Posible pérdida de interés en líneas de especialización de vanguardia si la primera experiencia es negativa.','Estadística de abandono puede estar inflada por el tamaño pequeño de la muestra (pocos inscritos).'],soluciones:['Verificar el nivel de prerrequisitos efectivamente exigido antes de inscribir la materia.','Flexibilizar el cronograma para estudiantes que cursan junto con su taller de tesis.','Proyectos aplicados y de interés actual (ej. proyectos con datos reales) para sostener la motivación.']},
+  {sigla:'CPA 201',nombre:'SISTEMAS CONTABLES',aprob:60,rep:3,aban:4,pctApr:89.5,pctRep:4.5,pctAban:6.0,total:67,area:'contable',perfil:'alta_aprobacion',causas:['Materia de apoyo fuera del núcleo técnico, con contenido más memorístico y aplicado que conceptual complejo.','Menor carga de prerrequisitos comparado con materias troncales de informática.','Posible menor exigencia relativa al ser una materia de servicio dictada para varias carreras.'],efectos:['Aporta poco riesgo de retraso curricular comparado con las materias técnicas centrales.','Buen desempeño aquí no necesariamente predice buen desempeño en materias técnicas.','Riesgo de que el estudiante le dé baja prioridad de estudio justamente por ser \'fácil\'.'],soluciones:['Mantener el enfoque actual; no requiere intervención prioritaria.','Aprovechar el buen clima de la materia para reforzar hábitos de estudio transferibles a otras.','Revisar cada cierto tiempo que el nivel de exigencia siga correspondiendo al syllabus oficial.']},
+  {sigla:'INF 357',nombre:'ROBÓTICA',aprob:5,rep:1,aban:10,pctApr:31.2,pctRep:6.2,pctAban:62.5,total:16,area:'avanzada_teorica',perfil:'alto_abandono',causas:['Materia electiva o de semestres altos que compite directamente con la elaboración de la tesis o el trabajo del estudiante.','Contenido de frontera (IA, robótica, computabilidad) que exige una base matemática y de programación ya consolidada.','Grupos pequeños donde la ausencia de pocos estudiantes representa un porcentaje de abandono muy alto.'],efectos:['Estudiantes que llegan a estas materias en una etapa avanzada y ya priorizan terminar la carrera por otras vías.','Posible pérdida de interés en líneas de especialización de vanguardia si la primera experiencia es negativa.','Estadística de abandono puede estar inflada por el tamaño pequeño de la muestra (pocos inscritos).'],soluciones:['Verificar el nivel de prerrequisitos efectivamente exigido antes de inscribir la materia.','Flexibilizar el cronograma para estudiantes que cursan junto con su taller de tesis.','Proyectos aplicados y de interés actual (ej. proyectos con datos reales) para sostener la motivación.']},
+];
+// ===== ESTADISTICAS POR MATERIA: lógica =====
+let materiaCharts = {}; // sigla -> {bar, pie}
+
+function pctColor(pctApr) {
+  if (pctApr >= 60) return '#2dd4a0';
+  if (pctApr >= 35) return '#f7b945';
+  return '#f75a5a';
+}
+
+function perfilBadge(perfil) {
+  const map = {
+    alto_abandono: {label:'Alto abandono', bg:'rgba(247,90,90,0.12)', color:'#f75a5a'},
+    baja_aprobacion_critica: {label:'Aprobación crítica', bg:'rgba(247,90,90,0.18)', color:'#f75a5a'},
+    alta_reprobacion: {label:'Alta reprobación', bg:'rgba(247,185,69,0.14)', color:'#f7b945'},
+    alta_aprobacion: {label:'Alta aprobación', bg:'rgba(45,212,160,0.14)', color:'#2dd4a0'},
+    intermedio: {label:'Desempeño intermedio', bg:'rgba(79,142,247,0.12)', color:'#4f8ef7'}
+  };
+  return map[perfil] || map.intermedio;
+}
+
+function calcKPIs() {
+  const n = materiasData.length;
+  const avgApr = materiasData.reduce((s,m)=>s+m.pctApr,0)/n;
+  const avgAban = materiasData.reduce((s,m)=>s+m.pctAban,0)/n;
+  const criticas = materiasData.filter(m => m.pctApr<=20 || m.pctAban>=50).length;
+  document.getElementById('kpi-prom-apr').textContent = avgApr.toFixed(1)+'%';
+  document.getElementById('kpi-prom-aban').textContent = avgAban.toFixed(1)+'%';
+  document.getElementById('kpi-criticas').textContent = criticas;
+  document.getElementById('kpi-total-materias').textContent = n;
+}
+
+function buildScatterChart() {
+  const ctx = document.getElementById('cMateriaScatter').getContext('2d');
+  const points = materiasData.map(m => ({
+    x: m.pctAban, y: m.pctApr, r: Math.max(4, Math.min(18, m.total/40)),
+    sigla: m.sigla, nombre: m.nombre, total: m.total
+  }));
+  new Chart(ctx, {
+    type: 'bubble',
+    data: {
+      datasets: [{
+        label: 'Materias',
+        data: points,
+        backgroundColor: points.map(p => {
+          const c = pctColor(p.y);
+          return c === '#2dd4a0' ? 'rgba(45,212,160,0.55)' : c === '#f7b945' ? 'rgba(247,185,69,0.55)' : 'rgba(247,90,90,0.55)';
+        }),
+        borderColor: points.map(p => pctColor(p.y)),
+        borderWidth: 1.5
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor:'#1a2235', titleColor:'#e8edf5', bodyColor:'#8a9ab8', borderColor:'rgba(255,255,255,0.1)', borderWidth:1,
+          callbacks: {
+            title: ctx => ctx[0].raw.sigla + ' — ' + ctx[0].raw.nombre,
+            label: ctx => [`Aprobación: ${ctx.raw.y}%`, `Abandono: ${ctx.raw.x}%`, `Inscritos: ${ctx.raw.total}`]
+          }
+        }
+      },
+      scales: {
+        x: { title: { display:true, text:'% Abandono', color:'#5a6a84', font:{size:11} }, grid:{color:'rgba(255,255,255,0.04)'} },
+        y: { title: { display:true, text:'% Aprobación', color:'#5a6a84', font:{size:11} }, grid:{color:'rgba(255,255,255,0.04)'} }
+      }
+    }
+  });
+}
+
+function getFilteredSortedMaterias() {
+  const search = document.getElementById('materiaSearch').value.trim().toUpperCase();
+  const filter = document.getElementById('materiaFilter').value;
+  const sort = document.getElementById('materiaSort').value;
+
+  let list = materiasData.filter(m => {
+    const matchesSearch = !search || m.nombre.includes(search) || m.sigla.toUpperCase().includes(search);
+    const matchesFilter = filter === 'todas' || m.perfil === filter;
+    return matchesSearch && matchesFilter;
+  });
+
+  if (sort === 'total_desc') list.sort((a,b) => b.total - a.total);
+  else if (sort === 'apr_asc') list.sort((a,b) => a.pctApr - b.pctApr);
+  else if (sort === 'apr_desc') list.sort((a,b) => b.pctApr - a.pctApr);
+  else if (sort === 'aban_desc') list.sort((a,b) => b.pctAban - a.pctAban);
+  else if (sort === 'alfa') list.sort((a,b) => a.nombre.localeCompare(b.nombre));
+
+  return list;
+}
+
+function renderMateriaCards() {
+  const list = getFilteredSortedMaterias();
+  const container = document.getElementById('materiaCardsContainer');
+  document.getElementById('materiaCount').textContent = `${list.length} de ${materiasData.length} materias`;
+
+  // Destroy old charts before re-rendering
+  Object.values(materiaCharts).forEach(c => { if(c.bar) c.bar.destroy(); if(c.pie) c.pie.destroy(); });
+  materiaCharts = {};
+
+  container.innerHTML = list.map((m, idx) => {
+    const badge = perfilBadge(m.perfil);
+    const cardId = 'mc_' + m.sigla.replace(/\s+/g,'_');
+    return `
+    <div class="materia-card" id="${cardId}">
+      <div class="materia-head" onclick="toggleMateriaCard('${cardId}')">
+        <span class="materia-sigla">${m.sigla}</span>
+        <span class="materia-name">${m.nombre}</span>
+        <span class="perfil-pill" style="background:${badge.bg};color:${badge.color}">${badge.label}</span>
+        <div class="materia-mini-stats">
+          <div class="materia-mini-stat"><div class="materia-mini-n" style="color:#2dd4a0">${m.pctApr}%</div><div class="materia-mini-l">Aprob.</div></div>
+          <div class="materia-mini-stat"><div class="materia-mini-n" style="color:#f7b945">${m.pctRep}%</div><div class="materia-mini-l">Reprob.</div></div>
+          <div class="materia-mini-stat"><div class="materia-mini-n" style="color:#f75a5a">${m.pctAban}%</div><div class="materia-mini-l">Aband.</div></div>
+        </div>
+        <div class="materia-chevron">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="materia-body">
+        <div class="materia-body-inner">
+          <div class="materia-chart-row">
+            <div class="materia-chart-box">
+              <div class="materia-chart-box-title">Distribución de resultados (${m.total} inscritos)</div>
+              <div style="height:180px"><canvas id="bar_${cardId}"></canvas></div>
+            </div>
+            <div class="materia-chart-box">
+              <div class="materia-chart-box-title">Proporción aprobados / reprobados / abandonos</div>
+              <div style="height:180px"><canvas id="pie_${cardId}"></canvas></div>
+            </div>
+          </div>
+          <div class="cef-grid">
+            <div class="cef-col causas">
+              <div class="cef-col-title">Causas probables</div>
+              ${m.causas.map(c => `<div class="cef-item">${c}</div>`).join('')}
+            </div>
+            <div class="cef-col efectos">
+              <div class="cef-col-title">Efectos observados</div>
+              ${m.efectos.map(c => `<div class="cef-item">${c}</div>`).join('')}
+            </div>
+            <div class="cef-col soluciones">
+              <div class="cef-col-title">Posibles soluciones</div>
+              ${m.soluciones.map(c => `<div class="cef-item">${c}</div>`).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleMateriaCard(cardId) {
+  const card = document.getElementById(cardId);
+  const isOpen = card.classList.contains('open');
+
+  // Close all other cards (accordion behavior optional - here we allow multiple open)
+  if (!isOpen) {
+    card.classList.add('open');
+    const body = card.querySelector('.materia-body');
+    body.style.maxHeight = body.scrollHeight + 'px';
+
+    // Render charts only once when opened
+    const sigla = card.id.replace('mc_','').replace(/_/g,' ');
+    const m = materiasData.find(x => x.sigla.replace(/\s+/g,'_') === card.id.replace('mc_',''));
+    if (m && !materiaCharts[card.id]) {
+      setTimeout(() => renderMateriaCharts(card.id, m), 50);
+    }
+    // Recalculate max-height after chart renders (charts can change content height)
+    setTimeout(() => { body.style.maxHeight = body.scrollHeight + 'px'; }, 150);
+  } else {
+    card.classList.remove('open');
+    const body = card.querySelector('.materia-body');
+    body.style.maxHeight = '0px';
+  }
+}
+
+function renderMateriaCharts(cardId, m) {
+  const barCtx = document.getElementById('bar_'+cardId);
+  const pieCtx = document.getElementById('pie_'+cardId);
+  if (!barCtx || !pieCtx) return;
+
+  const bar = new Chart(barCtx.getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: ['Aprobados','Reprobados','Abandonos'],
+      datasets: [{
+        data: [m.aprob, m.rep, m.aban],
+        backgroundColor: ['#2dd4a0','#f7b945','#f75a5a'],
+        borderRadius: 5
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend:{display:false}, tooltip:{backgroundColor:'#1a2235',titleColor:'#e8edf5',bodyColor:'#8a9ab8',borderColor:'rgba(255,255,255,0.1)',borderWidth:1} },
+      scales: { x:{grid:{display:false}}, y:{grid:{color:'rgba(255,255,255,0.04)'}, beginAtZero:true} }
+    }
+  });
+
+  const pie = new Chart(pieCtx.getContext('2d'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Aprobados','Reprobados','Abandonos'],
+      datasets: [{
+        data: [m.pctApr, m.pctRep, m.pctAban],
+        backgroundColor: ['#2dd4a0','#f7b945','#f75a5a'],
+        borderColor: '#111827', borderWidth: 2
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position:'bottom', labels:{boxWidth:9, padding:8, font:{size:10}} },
+        tooltip: { backgroundColor:'#1a2235', titleColor:'#e8edf5', bodyColor:'#8a9ab8', borderColor:'rgba(255,255,255,0.1)', borderWidth:1, callbacks:{label:ctx=>` ${ctx.label}: ${ctx.parsed}%`} }
+      }
+    }
+  });
+
+  materiaCharts[cardId] = { bar, pie };
+}
+
+// Init materias section
+calcKPIs();
+buildScatterChart();
+renderMateriaCards();
+
+const tituladosData = [
+  {anio:2017,nuevos:321,total:3280,titulados:163,tasa:4.97,resumen:'Año base del período analizado, con una tasa de titulación relativamente alta (4.97%) comparada con los años siguientes.',causas:['Corresponde a una cohorte que ingresó varios años antes, en un contexto de matrícula más reducida y posiblemente menor saturación de cupos en talleres de tesis.','Menor competencia por tutores y recursos de asesoría, al ser la matrícula total más baja que en años posteriores (3,280 estudiantes).','Posible acumulación de estudiantes que venían arrastrando su titulación de gestiones previas no registradas en este período.'],efectos:['Sirve como punto de comparación alto frente al cual los años siguientes muestran una caída sostenida.','Una proporción importante de la cohorte de ese momento logró cerrar su ciclo formativo a tiempo.','Estableció una base de egresados disponibles para el mercado laboral en un momento de menor saturación.'],soluciones:['Documentar qué factores institucionales de ese período facilitaron la titulación, para replicarlos.','Usar este año como referencia base al evaluar el impacto de cambios curriculares posteriores.','Mantener registro histórico detallado para comparaciones futuras más precisas.']},
+  {anio:2018,nuevos:352,total:3302,titulados:140,tasa:4.24,resumen:'Ligera caída respecto a 2017 (140 vs 163 titulados), con una tasa de titulación de 4.24%, dentro de un rango todavía relativamente estable.',causas:['Crecimiento moderado de la matrícula total (3,302 estudiantes) que empieza a generar más competencia por cupos de tutoría de tesis.','Posible variación normal entre cohortes, sin un factor estructural identificable detrás de la caída.','Cambios menores en la disponibilidad de docentes tutores de Taller de Licenciatura entre una gestión y otra.'],efectos:['Inicio de una tendencia a la baja que se mantendrá, con altibajos, en los años siguientes.','Pequeña reducción en la cantidad de profesionales que ingresan al mercado laboral ese año comparado con el anterior.','Aún no representa una señal de alarma por sí sola, al ser una variación moderada.'],soluciones:['Monitorear si la tendencia a la baja se confirma en los años siguientes antes de intervenir.','Revisar la disponibilidad de tutores de tesis frente al crecimiento de la matrícula.','Mantener el seguimiento año a año para detectar patrones tempranos.']},
+  {anio:2019,nuevos:502,total:3521,titulados:140,tasa:3.98,resumen:'Se mantiene igual que 2018 (140 titulados), pero con una tasa de titulación menor (3.98%) debido al crecimiento de la matrícula total a 3,521 estudiantes.',causas:['Aumento considerable de inscritos nuevos ese año (502, frente a 352 del año anterior), lo que en los años siguientes generará más presión sobre los talleres de tesis sin que la capacidad de tutoría crezca al mismo ritmo.','El número absoluto de titulados se estanca mientras la base de estudiantes sigue creciendo, lo que diluye la tasa relativa.','Posible continuidad de los mismos cuellos de botella de 2018 sin cambios estructurales en el proceso de titulación.'],efectos:['Primera señal clara de que la tasa de titulación (no solo el número absoluto) está cayendo de forma sostenida.','Brecha creciente entre el tamaño de la carrera y su capacidad real de producir titulados cada año.','Mayor cantidad de estudiantes "egresados sin título" que se acumulan año a año.'],soluciones:['Evaluar si la capacidad de tutoría de Taller de Licenciatura I y II creció proporcionalmente a la matrícula.','Establecer metas de titulación relativas al tamaño de la cohorte, no solo en números absolutos.','Identificar cuántos estudiantes ya tienen todas las materias aprobadas y solo les falta el taller de tesis.']},
+  {anio:2020,nuevos:589,total:3790,titulados:63,tasa:1.66,resumen:'Caída drástica a 63 titulados (-55% respecto a 2019), la cifra más baja del período analizado, con una tasa de apenas 1.66%.',causas:['Año de inicio de la pandemia de COVID-19: la suspensión de clases presenciales y trámites administrativos afectó directamente la defensa de tesis y los procesos de titulación que requieren presencialidad.','Interrupción de la disponibilidad de tutores y tribunales para evaluaciones finales durante los meses de mayor restricción.','Estudiantes que ya tenían su proyecto avanzado postergaron la defensa ante la incertidumbre del contexto sanitario y económico.'],efectos:['Generación de un cuello de botella significativo: estudiantes que debían titularse en 2020 se acumulan para gestiones posteriores.','Es la causa más probable detrás del fuerte repunte observado en 2021, cuando se recuperan titulaciones represadas.','Pérdida temporal de profesionales que debían incorporarse al mercado laboral ese año, justo en un momento de alta incertidumbre económica.'],soluciones:['Habilitar modalidades virtuales de defensa de tesis para situaciones de fuerza mayor similares en el futuro.','Protocolos de continuidad académica que permitan sostener procesos de titulación incluso ante suspensión de clases presenciales.','Identificar y dar seguimiento prioritario a los estudiantes que quedaron con su proceso de titulación interrumpido.']},
+  {anio:2021,nuevos:808,total:4300,titulados:171,tasa:3.98,resumen:'Repunte fuerte a 171 titulados (+171% respecto a 2020), el máximo del período, con una tasa de 3.98%.',causas:['Recuperación directa del represamiento generado en 2020: estudiantes que no pudieron titularse el año anterior lo logran en cuanto se retoman los procesos administrativos.','Adaptación a modalidades semi-virtuales o virtuales de defensa de tesis que permitieron destrabar trámites pendientes.','Posible flexibilización temporal de requisitos o plazos por parte de la institución ante el contexto extraordinario.'],efectos:['El número alto de este año no representa necesariamente una mejora estructural, sino la liberación de una demanda acumulada.','Esto puede generar una falsa percepción de recuperación total, cuando en realidad es un efecto de "rebote" puntual.','Probablemente contribuye a la caída posterior en 2022 y 2023, al haberse adelantado titulaciones que de otro modo se hubieran distribuido en esos años.'],soluciones:['Interpretar este año como una anomalía estadística (efecto rebote) y no como una nueva tendencia sostenida.','Mantener las modalidades flexibles de defensa que funcionaron bien, incluso después de superada la emergencia sanitaria.','Hacer seguimiento del número real de estudiantes con tesis pendiente para anticipar próximos repuntes o caídas.']},
+  {anio:2022,nuevos:993,total:4857,titulados:105,tasa:2.16,resumen:'Caída a 105 titulados (-38.6% respecto a 2021), normalizándose tras el pico post-pandemia, con una tasa de 2.16%.',causas:['Efecto de "agotamiento" tras el repunte de 2021: los estudiantes que tenían tesis represada ya se titularon, y no hay un nuevo grupo de tamaño similar esperando.','Posible retorno a las dinámicas previas a la pandemia en cuanto a disponibilidad de tutores y ritmo de avance de tesis.','Aumento simultáneo de la matrícula total (4,857 estudiantes) que diluye aún más la tasa relativa de titulación.'],efectos:['Confirma que el repunte de 2021 fue efectivamente un evento puntual y no el inicio de una mejora sostenida.','La tasa de titulación vuelve a niveles bajos, similares o peores a los de 2019-2020.','Refuerza la necesidad de atender el cuello de botella estructural en el proceso de titulación, no solo los efectos de la pandemia.'],soluciones:['Revisar el proceso de Taller de Licenciatura I y II de forma estructural, no solo como respuesta a la pandemia.','Establecer hitos de avance obligatorios a lo largo de la carrera para evitar que la tesis se concentre solo al final.','Explorar modalidades alternativas de titulación (proyecto de grado, pasantía evaluada) para estudiantes que ya trabajan.']},
+  {anio:2023,nuevos:651,total:5099,titulados:72,tasa:1.41,resumen:'Nueva caída a 72 titulados (-31.4% respecto a 2022), la segunda cifra más baja del período, con una tasa de apenas 1.41%, la más baja junto a 2020.',causas:['Coincide con la transición al nuevo plan de estudios (2023-S2): es posible que el cambio curricular haya generado incertidumbre o reorganización administrativa que afectó los procesos de titulación en curso.','Estudiantes del plan antiguo en proceso de tesis pueden haber enfrentado ambigüedad sobre qué normativa aplicaba a su proceso final.','Continuación de la tendencia de fondo ya señalada en años no-pandémicos: la matrícula crece (5,099 estudiantes) más rápido que la capacidad de titulación.'],efectos:['Es la tasa de titulación más baja del período junto con 2020, pero sin el atenuante de una pandemia evidente, lo que sugiere causas más estructurales que coyunturales.','Aumenta significativamente la brecha entre estudiantes egresados (que terminaron materias) y estudiantes titulados (con su tesis o proyecto defendido).','Puede generar percepción negativa sobre el nuevo plan de estudios si se atribuye incorrectamente la caída al cambio curricular sin verificar la causa real.'],soluciones:['Aclarar de forma explícita y temprana qué normativa de titulación aplica a estudiantes que cursaron el plan antiguo durante la transición.','Dar continuidad a los procesos de tesis ya iniciados sin obligar a reiniciar bajo el nuevo plan.','Investigar específicamente si hay un cuello de botella distinto al de años anteriores, dado que no hay pandemia que lo explique.']},
+  {anio:2024,nuevos:853,total:5495,titulados:158,tasa:2.88,resumen:'Recuperación fuerte a 158 titulados (+119.4% respecto a 2023), con una tasa de 2.88%, acercándose a los niveles de 2017-2019.',causas:['Posible normalización de los procesos de titulación una vez resuelta la incertidumbre de la transición curricular del año anterior.','Liberación de estudiantes que postergaron su defensa en 2023 a la espera de claridad sobre el plan aplicable a su caso.','Mejoras en el acompañamiento de Taller de Licenciatura bajo el nuevo plan, que según las estadísticas por materia mostró mejor desempeño relativo que el plan antiguo.'],efectos:['Señal alentadora de que el nuevo plan de estudios podría estar teniendo un efecto positivo también en los procesos de titulación, no solo en la aprobación de materias regulares.','Reduce parcialmente la brecha acumulada de estudiantes egresados sin título de gestiones anteriores.','Aún es pronto para confirmar si esta mejora es sostenida o si responde a un efecto de recuperación puntual, similar al de 2021.'],soluciones:['Dar seguimiento a 2025 y 2026 para confirmar si la mejora se mantiene o si vuelve a caer, antes de atribuirla definitivamente al nuevo plan.','Documentar qué cambios específicos del nuevo plan contribuyeron a esta recuperación, si se confirma la tendencia.','Mantener la claridad normativa lograda este año para evitar que vuelvan a surgir ambigüedades como en 2023.']},
+  {anio:2025,nuevos:775,total:5951,titulados:143,tasa:2.4,resumen:'Leve caída a 143 titulados (-9.5% respecto a 2024), con una tasa de 2.40%, manteniéndose en un nivel similar al de la recuperación del año anterior.',causas:['Posible estabilización tras el repunte de 2024, sin un factor extraordinario nuevo que explique una variación grande en cualquier dirección.','Continuo crecimiento de la matrícula total (5,951 estudiantes) que sigue presionando la tasa relativa de titulación a la baja, incluso si el número absoluto se mantiene razonable.','Posible variabilidad normal entre cohortes, dentro de un rango que parece haberse estabilizado en 140-170 titulados anuales desde 2024.'],efectos:['Sugiere que el repunte de 2024 no fue un evento aislado, sino el inicio de un nivel más estable de titulaciones anuales.','La tasa de titulación, sin embargo, sigue siendo baja en términos relativos a la matrícula total, lo que indica que el problema de fondo no está resuelto.','Mantiene la carrera en un escenario de crecimiento de matrícula más rápido que su capacidad de generar profesionales titulados cada año.'],soluciones:['Fijar como meta institucional aumentar la tasa de titulación relativa, no solo mantener el número absoluto estable.','Continuar monitoreando el efecto del nuevo plan de estudios sobre los tiempos de titulación en las próximas gestiones.','Profundizar en una investigación cualitativa (entrevistas a egresados sin título) para complementar este análisis estadístico con causas reales reportadas por los propios estudiantes.']},
+];
+// ===== EMPLEABILIDAD: datos =====
+const empleabilidadInst = [
+  { label: 'UTA Chile (general 2010-2014)', value: 82.8, color: '#4f8ef7' },
+  { label: 'UTA Chile (período 2011-2014)', value: 92.5, color: '#7c5af7' },
+  { label: 'UTA Chile (período 2007-2010)', value: 86.7, color: '#a56af7' },
+  { label: 'Sto. Tomás Chile (Ing. Informática)', value: 76.2, color: '#2dd4a0' },
+  { label: 'Sto. Tomás Chile (Analista Programador)', value: 64.8, color: '#2dd4d4' },
+  { label: 'UMSA (Adm. Empresas, presencia laboral)', value: 95.8, color: '#f7b945' }
+];
+
+const umsaSituacion = [
+  { label: 'Sector Público', value: 74.6 },
+  { label: 'Sector Privado', value: 16.1 },
+  { label: 'Sin empleo', value: 3.4 }
+];
+
+const utaPeriodos = [
+  { label: '2007-2010', value: 86.7 },
+  { label: '2010-2014 (general)', value: 82.8 },
+  { label: '2011-2014', value: 92.5 }
+];
+
+const mercadoBolivia = [
+  { label: 'Desempleo urbano (2T 2025)', value: 3.1, color:'#f75a5a' },
+  { label: 'Demanda: Servicios Profesionales', value: 32, color:'#4f8ef7' },
+  { label: 'Demanda: Tecnología e Informática', value: 30, color:'#2dd4a0' }
+];
+
+// ===== EMPLEABILIDAD: gráficos =====
+function buildEmpleabilidadCharts() {
+  // Comparativa institucional (barras horizontales)
+  new Chart(document.getElementById('cEmpleabilidadInst').getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: empleabilidadInst.map(d => d.label),
+      datasets: [{
+        data: empleabilidadInst.map(d => d.value),
+        backgroundColor: empleabilidadInst.map(d => d.color),
+        borderRadius: 5
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend:{display:false}, tooltip:{backgroundColor:'#1a2235',titleColor:'#e8edf5',bodyColor:'#8a9ab8',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,callbacks:{label:ctx=>` ${ctx.parsed.x}%`}} },
+      scales: { x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{callback:v=>v+'%'},max:100}, y:{grid:{display:false}} }
+    }
+  });
+
+  // UTA por periodo
+  new Chart(document.getElementById('cEmpleabilidadUTA').getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: utaPeriodos.map(d => d.label),
+      datasets: [{ data: utaPeriodos.map(d => d.value), backgroundColor: '#4f8ef7', borderRadius: 5 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend:{display:false}, tooltip:{backgroundColor:'#1a2235',titleColor:'#e8edf5',bodyColor:'#8a9ab8',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,callbacks:{label:ctx=>` ${ctx.parsed.y}%`}} },
+      scales: { x:{grid:{display:false}}, y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{callback:v=>v+'%'},max:100} }
+    }
+  });
+
+  // UMSA situación laboral (dona)
+  new Chart(document.getElementById('cEmpleabilidadUMSA').getContext('2d'), {
+    type: 'doughnut',
+    data: {
+      labels: umsaSituacion.map(d => d.label),
+      datasets: [{ data: umsaSituacion.map(d => d.value), backgroundColor: ['#4f8ef7','#7c5af7','#f75a5a'], borderColor:'#111827', borderWidth:2 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position:'bottom', labels:{boxWidth:10, padding:10, font:{size:11}} },
+        tooltip: { backgroundColor:'#1a2235', titleColor:'#e8edf5', bodyColor:'#8a9ab8', borderColor:'rgba(255,255,255,0.1)', borderWidth:1, callbacks:{label:ctx=>` ${ctx.label}: ${ctx.parsed}%`} }
+      }
+    }
+  });
+
+  // Mercado Bolivia
+  new Chart(document.getElementById('cMercadoBolivia').getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: mercadoBolivia.map(d => d.label),
+      datasets: [{ data: mercadoBolivia.map(d => d.value), backgroundColor: mercadoBolivia.map(d=>d.color), borderRadius: 5 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend:{display:false}, tooltip:{backgroundColor:'#1a2235',titleColor:'#e8edf5',bodyColor:'#8a9ab8',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,callbacks:{label:ctx=>` ${ctx.parsed.y}%`}} },
+      scales: { x:{grid:{display:false}, ticks:{font:{size:10}}}, y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{callback:v=>v+'%'}} }
+    }
+  });
+}
+
+// ===== TITULADOS: gráficos =====
+function buildTituladosCharts() {
+  const years = tituladosData.map(d => d.anio);
+
+  // Titulados por año
+  new Chart(document.getElementById('cTituladosAnio').getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: years,
+      datasets: [{
+        data: tituladosData.map(d => d.titulados),
+        backgroundColor: tituladosData.map(d => {
+          if (d.anio === 2020) return '#f75a5a';
+          if (d.anio === 2021) return '#2dd4a0';
+          return '#4f8ef7';
+        }),
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend:{display:false}, tooltip:{backgroundColor:'#1a2235',titleColor:'#e8edf5',bodyColor:'#8a9ab8',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,callbacks:{label:ctx=>` ${ctx.parsed.y} titulados`}} },
+      scales: { x:{grid:{display:false}}, y:{grid:{color:'rgba(255,255,255,0.04)'},beginAtZero:true} }
+    }
+  });
+
+  // Tasa de titulación
+  new Chart(document.getElementById('cTasaTitulacion').getContext('2d'), {
+    type: 'line',
+    data: {
+      labels: years,
+      datasets: [{
+        data: tituladosData.map(d => d.tasa),
+        borderColor: '#a56af7', backgroundColor: 'rgba(165,106,247,0.08)',
+        borderWidth: 2, pointRadius: 4, pointBackgroundColor: '#a56af7', fill: true, tension: 0.3
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend:{display:false}, tooltip:{backgroundColor:'#1a2235',titleColor:'#e8edf5',bodyColor:'#8a9ab8',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,callbacks:{label:ctx=>` Tasa: ${ctx.parsed.y}%`}} },
+      scales: { x:{grid:{color:'rgba(255,255,255,0.04)'}}, y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{callback:v=>v+'%'}} }
+    }
+  });
+
+  // Ciclo completo: nuevos vs titulados
+  new Chart(document.getElementById('cCicloCompleto').getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: years,
+      datasets: [
+        { label:'Inscritos nuevos', data: tituladosData.map(d=>d.nuevos), backgroundColor:'#4f8ef7', borderRadius:5 },
+        { label:'Titulados', data: tituladosData.map(d=>d.titulados), backgroundColor:'#2dd4a0', borderRadius:5 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend:{display:false}, tooltip:{backgroundColor:'#1a2235',titleColor:'#e8edf5',bodyColor:'#8a9ab8',borderColor:'rgba(255,255,255,0.1)',borderWidth:1} },
+      scales: { x:{grid:{display:false}}, y:{grid:{color:'rgba(255,255,255,0.04)'}} }
+    }
+  });
+}
+
+// ===== TITULADOS: tarjetas por año (mismo patrón que materias) =====
+let tituladoCharts = {};
+
+function tasaColor(tasa) {
+  if (tasa >= 4) return { label:'Tasa alta', bg:'rgba(45,212,160,0.14)', color:'#2dd4a0' };
+  if (tasa >= 2.5) return { label:'Tasa media', bg:'rgba(247,185,69,0.14)', color:'#f7b945' };
+  return { label:'Tasa baja', bg:'rgba(247,90,90,0.14)', color:'#f75a5a' };
+}
+
+function renderTituladosCards() {
+  const container = document.getElementById('tituladosCardsContainer');
+  container.innerHTML = tituladosData.map(d => {
+    const badge = tasaColor(d.tasa);
+    const cardId = 'tc_' + d.anio;
+    return `
+    <div class="materia-card" id="${cardId}">
+      <div class="materia-head" onclick="toggleTituladoCard('${cardId}')">
+        <span class="materia-sigla">${d.anio}</span>
+        <span class="materia-name">Gestión ${d.anio} &mdash; ${d.titulados} titulados</span>
+        <span class="perfil-pill" style="background:${badge.bg};color:${badge.color}">${badge.label}</span>
+        <div class="materia-mini-stats">
+          <div class="materia-mini-stat"><div class="materia-mini-n" style="color:#2dd4a0">${d.titulados}</div><div class="materia-mini-l">Titulados</div></div>
+          <div class="materia-mini-stat"><div class="materia-mini-n" style="color:#a56af7">${d.tasa}%</div><div class="materia-mini-l">Tasa</div></div>
+          <div class="materia-mini-stat"><div class="materia-mini-n" style="color:#4f8ef7">${d.total.toLocaleString()}</div><div class="materia-mini-l">Matric.</div></div>
+        </div>
+        <div class="materia-chevron">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="materia-body">
+        <div class="materia-body-inner">
+          <div class="titulado-resumen"><strong>Resumen:</strong> ${d.resumen}</div>
+          <div class="cef-grid">
+            <div class="cef-col causas">
+              <div class="cef-col-title">Causas probables</div>
+              ${d.causas.map(c => `<div class="cef-item">${c}</div>`).join('')}
+            </div>
+            <div class="cef-col efectos">
+              <div class="cef-col-title">Efectos observados</div>
+              ${d.efectos.map(c => `<div class="cef-item">${c}</div>`).join('')}
+            </div>
+            <div class="cef-col soluciones">
+              <div class="cef-col-title">Posibles soluciones</div>
+              ${d.soluciones.map(c => `<div class="cef-item">${c}</div>`).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleTituladoCard(cardId) {
+  const card = document.getElementById(cardId);
+  const isOpen = card.classList.contains('open');
+  const body = card.querySelector('.materia-body');
+  if (!isOpen) {
+    card.classList.add('open');
+    body.style.maxHeight = body.scrollHeight + 'px';
+  } else {
+    card.classList.remove('open');
+    body.style.maxHeight = '0px';
+  }
+}
+
+// Init empleabilidad + titulados (charts only built once section is first shown, to avoid 0-size canvas issues)
+let empleabilidadBuilt = false;
+let tituladosBuilt = false;
+
+function ensureEmpleabilidadBuilt() {
+  if (!empleabilidadBuilt) { buildEmpleabilidadCharts(); empleabilidadBuilt = true; }
+}
+function ensureTituladosBuilt() {
+  if (!tituladosBuilt) { buildTituladosCharts(); renderTituladosCards(); tituladosBuilt = true; }
+}
+
+
 
 // Init
 selectMethod('lineal');
