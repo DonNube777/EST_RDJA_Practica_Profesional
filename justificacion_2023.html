@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Justificación - Gestión 2023-S2</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    
+    :root {
+      --bg: #0d1117;
+      --text: #c9d1d9;
+      --heading: #e6edf3;
+      --card-bg: rgba(22, 27, 34, 0.4);
+      --card-border: rgba(255, 255, 255, 0.05);
+      --accent-blue: #58a6ff;
+      --accent-green: #3fb950;
+      --accent-red: #f85149;
+      --accent-purple: #bc8cff;
+      --accent-yellow: #d29922;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+    
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4rem 2rem;
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(63, 185, 80, 0.04) 0%, transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(88, 166, 255, 0.04) 0%, transparent 50%);
+    }
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border-radius: 20px;
+      background: rgba(88, 166, 255, 0.1);
+      color: var(--accent-blue);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(88, 166, 255, 0.2);
+    }
+    
+    .badge-red { background: rgba(248, 81, 73, 0.1); color: var(--accent-red); border-color: rgba(248, 81, 73, 0.2); }
+    .badge-green { background: rgba(63, 185, 80, 0.1); color: var(--accent-green); border-color: rgba(63, 185, 80, 0.2); }
+
+    h1 {
+      color: var(--heading);
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      font-size: 1.25rem;
+      color: #8b949e;
+      margin-bottom: 3rem;
+    }
+
+    .intro-question {
+      font-size: 1.5rem;
+      color: var(--heading);
+      font-weight: 600;
+      margin-bottom: 2rem;
+      border-left: 4px solid var(--accent-green);
+      padding-left: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, currentColor, transparent);
+      opacity: 0.5;
+    }
+
+    .card-red { color: var(--accent-red); }
+    .card-red::before { background: linear-gradient(90deg, transparent, var(--accent-red), transparent); }
+    
+    .card-blue { color: var(--accent-blue); }
+    .card-blue::before { background: linear-gradient(90deg, transparent, var(--accent-blue), transparent); }
+    
+    .card-green { color: var(--accent-green); }
+    .card-green::before { background: linear-gradient(90deg, transparent, var(--accent-green), transparent); }
+    
+    .card-purple { color: var(--accent-purple); }
+    .card-purple::before { background: linear-gradient(90deg, transparent, var(--accent-purple), transparent); }
+    
+    .card-yellow { color: var(--accent-yellow); }
+    .card-yellow::before { background: linear-gradient(90deg, transparent, var(--accent-yellow), transparent); }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      color: var(--text);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 3rem;
+      padding: 0.75rem 1.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--heading);
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="badge badge-green">Gestión 2023-S2</div>
+  <h1>Nuevo incremento de aprobados</h1>
+  <p class="subtitle">Análisis del repunte en la tasa de aprobación durante la transición de pensum.</p>
+  
+  <div class="intro-question">¿Cuáles fueron los motivos?</div>
+  
+  <div class="grid">
+    <div class="card card-blue">
+      <h3>Nuevo Pensum</h3>
+      <p>Cambio e implementación oficial del nuevo plan de estudios de la UMSA para la carrera de Informática.</p>
+    </div>
+    <div class="card card-purple">
+      <h3>Adaptación docente</h3>
+      <p>Mismos docentes impartiendo nuevas materias, generando una curva de aprendizaje en los contenidos y la evaluación.</p>
+    </div>
+    <div class="card card-yellow">
+      <h3>Flexibilidad simultánea</h3>
+      <p>Docentes y estudiantes adaptándose al mismo tiempo a la nueva malla curricular, generando un entorno de evaluación más flexible.</p>
+    </div>
+    <div class="card card-red">
+      <h3>Falta de capacitación</h3>
+      <p>Ausencia de una capacitación metodológica previa exhaustiva para la transición al nuevo modelo académico.</p>
+    </div>
+    <div class="card card-green">
+      <h3>Mayor disponibilidad de tiempo</h3>
+      <p>Estudiantes cursando menos materias habilitadas debido a la transición, permitiendo mayor dedicación a las materias inscritas.</p>
+    </div>
+  </div>
+
+  <a href="index.html" class="back-btn">Volver al Dashboard</a>
+</div>
+</body>
+</html>

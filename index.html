@@ -702,6 +702,10 @@
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"/><path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.12"/></svg>
     Titulados por Año
   </button>
+  <button class="nav-btn" onclick="showSection('eficacia')">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+    Eficiencia y Eficacia
+  </button>
 </nav>
 
 <main class="main">
@@ -814,7 +818,7 @@
 
   <div class="chart-card" style="margin-bottom:1rem;">
     <div class="chart-card-title">Tasas de aprobación, reprobación y abandono — semestral</div>
-    <div class="chart-card-sub">Comparativa plan antiguo (fondo oscuro) vs. plan nuevo (borde azul). La línea vertical separa ambos planes.</div>
+    <div class="chart-card-sub"></div>
     <div class="legend">
       <div class="legend-item"><span class="legend-dot" style="background:#2dd4a0"></span>Aprobados</div>
       <div class="legend-item"><span class="legend-dot" style="background:#f7b945"></span>Reprobados</div>
@@ -837,6 +841,16 @@
       <div class="chart-card-title">Materias con mayor tasa de abandono</div>
       <div class="chart-card-sub">Top 8 — Plan antiguo (2020–2023)</div>
       <div class="chart-wrap" style="height:320px"><canvas id="cAbandonoMat" role="img" aria-label="Materias con más abandono">Top materias por tasa de abandono.</canvas></div>
+      
+      <div style="margin-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;">
+        <div style="font-weight: 600; color: var(--heading); margin-bottom: 0.75rem; font-size: 1.05rem;">¿Por qué abandonan?</div>
+        <div class="legend" style="gap: 0.5rem; flex-wrap: wrap;">
+          <div class="badge badge-blue abandono-reason" style="cursor:crosshair; margin-bottom:0;" data-reason="1">Matemática compleja</div>
+          <div class="badge badge-amber abandono-reason" style="cursor:crosshair; margin-bottom:0;" data-reason="2">Dificultad con la lógica</div>
+          <div class="badge badge-purple abandono-reason" style="cursor:crosshair; margin-bottom:0;" data-reason="3">Aulas llenas</div>
+          <div class="badge badge-red" style="cursor:help; margin-bottom:0;" title="Esperando resultados de la encuesta">Pésimos docentes</div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1218,6 +1232,16 @@
   </div>
 
   <div class="chart-card" style="margin-bottom:1.25rem;">
+    <div class="chart-card-title">Seguimiento de Cohortes (Ingreso vs. Titulación a 5 años)</div>
+    <div class="chart-card-sub">Comparación entre estudiantes nuevos y titulados 5 gestiones después (duración teórica de la carrera). Solo se muestran los pares con datos disponibles.</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-dot" style="background:#4f8ef7"></span>Inscritos Nuevos (Año T)</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#2dd4a0"></span>Titulados (Año T + 5)</div>
+    </div>
+    <div class="chart-wrap" style="height:280px"><canvas id="cCohortes5Anios" role="img" aria-label="Nuevos vs Titulados a 5 años">Comparación nuevos vs titulados 5 años después.</canvas></div>
+  </div>
+
+  <div class="chart-card" style="margin-bottom:1.25rem;">
     <div class="chart-card-title">Inscritos nuevos vs. titulados &mdash; el ciclo completo</div>
     <div class="chart-card-sub">Comparación entre quienes entran cada año y quienes salen titulados, sin relación de cohorte directa (la carrera dura varios años)</div>
     <div class="legend">
@@ -1230,6 +1254,14 @@
   <p class="section-title" style="font-size:1.05rem; margin-top:2rem;">Análisis año por año</p>
   <p class="section-desc">Despliega cada gestión para ver el detalle y las causas más probables detrás del número de titulados.</p>
   <div id="tituladosCardsContainer"></div>
+</section>
+
+<!-- ======================== SECTION: EFICACIA ======================== -->
+<section id="s-eficacia" class="section">
+  <p class="section-title">Eficacia del POA por Gestión</p>
+  <p class="section-desc">Análisis detallado de la eficacia del Programa Operativo Anual por año. <strong>Fórmula: Eficacia = (Dato Ejecutado / Dato Programado) × 100%</strong>.</p>
+  
+  <div id="eficaciaCardsContainer" class="grid g1" style="margin-bottom:2rem; gap:2rem;"></div>
 </section>
 
 </main>
@@ -1413,6 +1445,119 @@ new Chart(document.getElementById('cEdad').getContext('2d'), {
 });
 
 // Planes chart
+const cPlanesExternalTooltip = (context) => {
+  let tooltipEl = document.getElementById('chartjs-tooltip');
+  if (!tooltipEl) {
+    tooltipEl = document.createElement('div');
+    tooltipEl.id = 'chartjs-tooltip';
+    tooltipEl.innerHTML = '<table style="margin:0;"></table>';
+    document.body.appendChild(tooltipEl);
+    
+    tooltipEl.style.background = '#1a2235';
+    tooltipEl.style.borderRadius = '3px';
+    tooltipEl.style.color = '#e8edf5';
+    tooltipEl.style.opacity = 1;
+    tooltipEl.style.pointerEvents = 'none';
+    tooltipEl.style.position = 'absolute';
+    tooltipEl.style.transform = 'translate(-50%, 0)';
+    tooltipEl.style.transition = 'all .1s ease';
+    tooltipEl.style.border = '1px solid rgba(255,255,255,0.1)';
+    tooltipEl.style.padding = '6px';
+    tooltipEl.style.zIndex = '9999';
+    
+    tooltipEl.addEventListener('mouseenter', () => {
+      tooltipEl.isHovered = true;
+      clearTimeout(tooltipEl.timeout);
+    });
+    tooltipEl.addEventListener('mouseleave', () => {
+      tooltipEl.isHovered = false;
+      tooltipEl.style.opacity = 0;
+      tooltipEl.style.pointerEvents = 'none';
+    });
+  }
+
+  const tooltipModel = context.tooltip;
+
+  if (tooltipModel.opacity === 0) {
+    if (!tooltipEl.isHovered) {
+      tooltipEl.timeout = setTimeout(() => { 
+        if (!tooltipEl.isHovered) {
+          tooltipEl.style.opacity = 0; 
+          tooltipEl.style.pointerEvents = 'none'; 
+        }
+      }, 350);
+    }
+    return;
+  }
+  clearTimeout(tooltipEl.timeout);
+
+  if (tooltipModel.body) {
+    const titleLines = tooltipModel.title || [];
+    const bodyLines = tooltipModel.body.map(b => b.lines);
+
+    let innerHtml = '<thead>';
+    titleLines.forEach(function(title) { innerHtml += '<tr><th style="text-align:left;font-weight:bold;padding-bottom:4px;">' + title + '</th></tr>'; });
+    innerHtml += '</thead><tbody>';
+    bodyLines.forEach(function(body, i) {
+      const colors = tooltipModel.labelColors[i];
+      const style = 'background:' + colors.backgroundColor;
+      const span = '<span class="legend-dot" style="' + style + '"></span>';
+      // extract label and value for manual formatting similar to original callback
+      const label = body[0].split(':')[0];
+      const val = body[0].split(':')[1];
+      innerHtml += '<tr><td style="padding:2px 0;font-size:0.9rem;">' + span + ' ' + label + ':' + parseFloat(val).toFixed(1) + '%</td></tr>';
+    });
+    innerHtml += '</tbody>';
+
+    const sem = titleLines[0];
+    if (['2020-S1', '2022-S1', '2022-S2', '2023-S2'].includes(sem)) {
+      let link = sem === '2020-S1' ? 'justificacion_2020.html' : (sem === '2023-S2' ? 'justificacion_2023.html' : 'justificacion_2022.html');
+      innerHtml += `<tfoot><tr><td><a href="${link}" style="display:block;margin-top:8px;padding:6px;background:#4f8ef7;color:#fff;text-align:center;border-radius:4px;text-decoration:none;font-size:0.85rem;cursor:pointer;" onmouseover="this.style.background='#3b72c9'" onmouseout="this.style.background='#4f8ef7'">Ver Justificación</a></td></tr></tfoot>`;
+      tooltipEl.style.pointerEvents = 'auto';
+    } else {
+      tooltipEl.style.pointerEvents = 'none';
+    }
+
+    tooltipEl.querySelector('table').innerHTML = innerHtml;
+  }
+
+  const position = context.chart.canvas.getBoundingClientRect();
+  tooltipEl.style.opacity = 1;
+  tooltipEl.style.position = 'absolute';
+  tooltipEl.style.left = position.left + window.pageXOffset + tooltipModel.caretX + 'px';
+  tooltipEl.style.top = position.top + window.pageYOffset + tooltipModel.caretY + 'px';
+};
+
+const planesGlowPlugin = {
+  id: 'planesGlow',
+  beforeDatasetsDraw(chart) {
+    const ctx = chart.ctx;
+    const xAxis = chart.scales.x;
+    const yAxis = chart.scales.y;
+    
+    chart.data.labels.forEach((label, index) => {
+      if (['2020-S1', '2022-S1', '2022-S2', '2023-S2'].includes(label)) {
+        const x = xAxis.getPixelForTick(index);
+        const width = xAxis.width / chart.data.labels.length;
+        
+        ctx.save();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+        ctx.shadowColor = 'rgba(255, 255, 255, 0.5)';
+        ctx.shadowBlur = 15;
+        
+        ctx.beginPath();
+        if (ctx.roundRect) {
+          ctx.roundRect(x - width/2.2, yAxis.top, width/1.1, yAxis.bottom - yAxis.top, 8);
+        } else {
+          ctx.rect(x - width/2.2, yAxis.top, width/1.1, yAxis.bottom - yAxis.top);
+        }
+        ctx.fill();
+        ctx.restore();
+      }
+    });
+  }
+};
+
 new Chart(document.getElementById('cPlanes').getContext('2d'), {
   type: 'bar',
   data: {
@@ -1426,15 +1571,31 @@ new Chart(document.getElementById('cPlanes').getContext('2d'), {
   options: {
     responsive: true, maintainAspectRatio: false,
     scales: {
-      x: { stacked: false, grid:{color:'rgba(255,255,255,0.04)'}, ticks:{maxRotation:45} },
+      x: { 
+        stacked: false, 
+        grid:{color:'rgba(255,255,255,0.04)'}, 
+        ticks:{
+          maxRotation:45,
+          color: (ctx) => {
+            const label = planSemesters[ctx.index];
+            return ['2020-S1', '2022-S1', '2022-S2', '2023-S2'].includes(label) ? '#ffffff' : '#8a9ab8';
+          },
+          font: (ctx) => {
+            const label = planSemesters[ctx.index];
+            return ['2020-S1', '2022-S1', '2022-S2', '2023-S2'].includes(label) ? {weight: 'bold'} : {};
+          }
+        } 
+      },
       y: { grid:{color:'rgba(255,255,255,0.04)'}, ticks:{callback:v=>v+'%'} }
     },
     plugins: {
       legend: { display: false },
-      tooltip: { backgroundColor:'#1a2235', titleColor:'#e8edf5', bodyColor:'#8a9ab8', borderColor:'rgba(255,255,255,0.1)', borderWidth:1, callbacks:{label:ctx=>` ${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}%`} },
-      annotation: {}
+      tooltip: { enabled: false, external: cPlanesExternalTooltip },
+      annotation: {},
+      planesGlow: {}
     }
-  }
+  },
+  plugins: [planesGlowPlugin]
 });
 
 // Inscritos plan
@@ -1460,7 +1621,7 @@ new Chart(document.getElementById('cInscritos').getContext('2d'), {
 });
 
 // Top abandono materias
-new Chart(document.getElementById('cAbandonoMat').getContext('2d'), {
+window.cAbandonoMatChart = new Chart(document.getElementById('cAbandonoMat').getContext('2d'), {
   type: 'bar',
   data: {
     labels: topMaterias,
@@ -1480,6 +1641,36 @@ new Chart(document.getElementById('cAbandonoMat').getContext('2d'), {
       y: { grid:{color:'rgba(255,255,255,0.04)'} }
     }
   }
+});
+
+// Lógica de interacción "¿Por qué abandonan?"
+document.querySelectorAll('.abandono-reason').forEach(el => {
+  el.addEventListener('mouseenter', (e) => {
+    const reason = e.target.getAttribute('data-reason');
+    const chart = window.cAbandonoMatChart;
+    const originalColors = topTasas.map(t => t > 55 ? '#f75a5a' : t > 45 ? '#f7b945' : '#4f8ef7');
+    
+    let highlightIndices = [];
+    if (reason === '1') {
+      highlightIndices = topMaterias.map((m, i) => ['Análisis Mat. I', 'Mat. Discreta I', 'Física I', 'Álgebra Lineal'].includes(m) ? i : -1).filter(i => i !== -1);
+    } else if (reason === '2') {
+      highlightIndices = topMaterias.map((m, i) => ['Lab. Inf 111', 'Intro Informática', 'Org. Computadoras'].includes(m) ? i : -1).filter(i => i !== -1);
+    } else if (reason === '3') {
+      highlightIndices = topMaterias.map((m, i) => ['Lab. Inf 111', 'Física I', 'Mat. Discreta I', 'Análisis Mat. I'].includes(m) ? i : -1).filter(i => i !== -1);
+    }
+    
+    chart.data.datasets[0].backgroundColor = originalColors.map((color, i) => 
+      highlightIndices.includes(i) ? color : 'rgba(255,255,255,0.05)'
+    );
+    chart.update();
+  });
+  
+  el.addEventListener('mouseleave', () => {
+    const chart = window.cAbandonoMatChart;
+    const originalColors = topTasas.map(t => t > 55 ? '#f75a5a' : t > 45 ? '#f7b945' : '#4f8ef7');
+    chart.data.datasets[0].backgroundColor = originalColors;
+    chart.update();
+  });
 });
 
 // Trabajo
@@ -1541,6 +1732,7 @@ function showSection(id) {
   event.currentTarget.classList.add('active');
   if (id === 'empleabilidad' && typeof ensureEmpleabilidadBuilt === 'function') ensureEmpleabilidadBuilt();
   if (id === 'titulados' && typeof ensureTituladosBuilt === 'function') ensureTituladosBuilt();
+  if (id === 'eficacia' && !eficaciaBuilt) { buildEficaciaCharts(); eficaciaBuilt = true; }
 }
 
 // ==============================
@@ -2114,6 +2306,85 @@ function buildEmpleabilidadCharts() {
 }
 
 // ===== TITULADOS: gráficos =====
+const cTituladosExternalTooltip = (context) => {
+  let tooltipEl = document.getElementById('chartjs-tooltip-titulados');
+  if (!tooltipEl) {
+    tooltipEl = document.createElement('div');
+    tooltipEl.id = 'chartjs-tooltip-titulados';
+    tooltipEl.innerHTML = '<table style="margin:0;"></table>';
+    document.body.appendChild(tooltipEl);
+    
+    tooltipEl.style.background = '#1a2235';
+    tooltipEl.style.borderRadius = '3px';
+    tooltipEl.style.color = '#e8edf5';
+    tooltipEl.style.opacity = 1;
+    tooltipEl.style.pointerEvents = 'none';
+    tooltipEl.style.position = 'absolute';
+    tooltipEl.style.transform = 'translate(-50%, 0)';
+    tooltipEl.style.transition = 'all .1s ease';
+    tooltipEl.style.border = '1px solid rgba(255,255,255,0.1)';
+    tooltipEl.style.padding = '6px';
+    tooltipEl.style.zIndex = '9999';
+    
+    tooltipEl.addEventListener('mouseenter', () => {
+      tooltipEl.isHovered = true;
+      clearTimeout(tooltipEl.timeout);
+    });
+    tooltipEl.addEventListener('mouseleave', () => {
+      tooltipEl.isHovered = false;
+      tooltipEl.style.opacity = 0;
+      tooltipEl.style.pointerEvents = 'none';
+    });
+  }
+
+  const tooltipModel = context.tooltip;
+  if (tooltipModel.opacity === 0) {
+    if (!tooltipEl.isHovered) {
+      tooltipEl.timeout = setTimeout(() => { 
+        if (!tooltipEl.isHovered) {
+          tooltipEl.style.opacity = 0; 
+          tooltipEl.style.pointerEvents = 'none'; 
+        }
+      }, 350);
+    }
+    return;
+  }
+  clearTimeout(tooltipEl.timeout);
+
+  if (tooltipModel.body) {
+    const titleLines = tooltipModel.title || [];
+    const bodyLines = tooltipModel.body.map(b => b.lines);
+
+    let innerHtml = '<thead>';
+    titleLines.forEach(function(title) { innerHtml += '<tr><th style="text-align:left;font-weight:bold;padding-bottom:4px;">Gestión ' + title + '</th></tr>'; });
+    innerHtml += '</thead><tbody>';
+    bodyLines.forEach(function(body, i) {
+      const colors = tooltipModel.labelColors[i];
+      const style = 'background:' + colors.backgroundColor;
+      const span = '<span class="legend-dot" style="' + style + '"></span>';
+      innerHtml += '<tr><td style="padding:2px 0;font-size:0.9rem;">' + span + ' ' + body[0] + '</td></tr>';
+    });
+    innerHtml += '</tbody>';
+
+    const year = titleLines[0];
+    if (year === '2020' || year === '2021') {
+      let link = year === '2020' ? 'justificacion_2020_titulados.html' : 'justificacion_2021_titulados.html';
+      innerHtml += `<tfoot><tr><td><a href="${link}" style="display:block;margin-top:8px;padding:6px;background:#4f8ef7;color:#fff;text-align:center;border-radius:4px;text-decoration:none;font-size:0.85rem;cursor:pointer;" onmouseover="this.style.background='#3b72c9'" onmouseout="this.style.background='#4f8ef7'">Ver Justificación</a></td></tr></tfoot>`;
+      tooltipEl.style.pointerEvents = 'auto';
+    } else {
+      tooltipEl.style.pointerEvents = 'none';
+    }
+
+    tooltipEl.querySelector('table').innerHTML = innerHtml;
+  }
+
+  const position = context.chart.canvas.getBoundingClientRect();
+  tooltipEl.style.opacity = 1;
+  tooltipEl.style.position = 'absolute';
+  tooltipEl.style.left = position.left + window.pageXOffset + tooltipModel.caretX + 'px';
+  tooltipEl.style.top = position.top + window.pageYOffset + tooltipModel.caretY + 'px';
+};
+
 function buildTituladosCharts() {
   const years = tituladosData.map(d => d.anio);
 
@@ -2134,7 +2405,7 @@ function buildTituladosCharts() {
     },
     options: {
       responsive: true, maintainAspectRatio: false,
-      plugins: { legend:{display:false}, tooltip:{backgroundColor:'#1a2235',titleColor:'#e8edf5',bodyColor:'#8a9ab8',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,callbacks:{label:ctx=>` ${ctx.parsed.y} titulados`}} },
+      plugins: { legend:{display:false}, tooltip:{enabled:false, external:cTituladosExternalTooltip} },
       scales: { x:{grid:{display:false}}, y:{grid:{color:'rgba(255,255,255,0.04)'},beginAtZero:true} }
     }
   });
@@ -2154,6 +2425,27 @@ function buildTituladosCharts() {
       responsive: true, maintainAspectRatio: false,
       plugins: { legend:{display:false}, tooltip:{backgroundColor:'#1a2235',titleColor:'#e8edf5',bodyColor:'#8a9ab8',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,callbacks:{label:ctx=>` Tasa: ${ctx.parsed.y}%`}} },
       scales: { x:{grid:{color:'rgba(255,255,255,0.04)'}}, y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{callback:v=>v+'%'}} }
+    }
+  });
+
+  // Cohortes 5 años
+  const cohorteLabels = ['Cohorte 2012-2017', 'Cohorte 2017-2022', 'Cohorte 2018-2023', 'Cohorte 2019-2024', 'Cohorte 2020-2025'];
+  const cohorteNuevos = [320, 321, 352, 502, 589];
+  const cohorteTitulados = [163, 105, 72, 158, 143];
+
+  new Chart(document.getElementById('cCohortes5Anios').getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: cohorteLabels,
+      datasets: [
+        { label: 'Inscritos Nuevos (T)', data: cohorteNuevos, backgroundColor: '#4f8ef7', borderRadius: 5 },
+        { label: 'Titulados (T+5)', data: cohorteTitulados, backgroundColor: '#2dd4a0', borderRadius: 5 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend:{display:false}, tooltip:{backgroundColor:'#1a2235',titleColor:'#e8edf5',bodyColor:'#8a9ab8',borderColor:'rgba(255,255,255,0.1)',borderWidth:1} },
+      scales: { x:{grid:{display:false}}, y:{grid:{color:'rgba(255,255,255,0.04)'}} }
     }
   });
 
@@ -2252,6 +2544,207 @@ function ensureTituladosBuilt() {
 }
 
 
+
+// ===== EFICACIA =====
+const eficaciaData = {
+  "2022": [
+    { "desc": "Nº de Estudiantes que culminaron su plan de estudios y aprobaron los requisitos para la obtención del grado, nivel Licenciatura", "prog": 120.0, "ejec": 100.0, "efic": 83.33 },
+    { "desc": "Nº de estudiantes inscritos", "prog": 3600.0, "ejec": 3250.0, "efic": 90.28 },
+    { "desc": "N° de operaciones y actividades que contribuyen a los resultados de formación profesional de grado", "prog": 42.0, "ejec": 34.34, "efic": 81.76 }
+  ],
+  "2023": [
+    { "desc": "Nº de Estudiantes que culminaron su plan de estudios y aprobaron los requisitos para la obtención del grado, nivel Licenciatura", "prog": 136.0, "ejec": 135.0, "efic": 99.26 },
+    { "desc": "Nº de Estudiantes que culminaron su plan de estudios, nivel Técnico Universitario Superior", "prog": 37.0, "ejec": 37.0, "efic": 100.0 },
+    { "desc": "Nº de estudiantes inscritos", "prog": 7964.0, "ejec": 7964.0, "efic": 100.0 },
+    { "desc": "N° de operaciones y actividades que contribuyen a los resultados de formación profesional de grado", "prog": 32.0, "ejec": 20.16, "efic": 63.0 }
+  ],
+  "2024": [
+    { "desc": "Cursos de Capacitación y Actualización LASIN", "prog": 15.0, "ejec": 11.0, "efic": 73.33 },
+    { "desc": "Nº de estudiantes inscritos", "prog": 7963.0, "ejec": 7963.0, "efic": 100.0 },
+    { "desc": "Seguimiento y evaluación Plan Curricular", "prog": 1.0, "ejec": 1.0, "efic": 100.0 },
+    { "desc": "Materias impartidas por semestre", "prog": 154.0, "ejec": 154.0, "efic": 100.0 }
+  ],
+  "2025": [
+    { "desc": "Complementar modalidades de formación presencial, semipresencial y virtual", "prog": 2.0, "ejec": 1.0, "efic": 50.0 },
+    { "desc": "Consolidar las modalidades de formación presencial, semipresencial y virtual", "prog": 2.0, "ejec": 1.0, "efic": 50.0 },
+    { "desc": "Implementar idioma extranjero en programas académicos", "prog": 2.0, "ejec": 2.0, "efic": 100.0 },
+    { "desc": "Plan de Estudios factible, integral y flexible", "prog": 2.0, "ejec": 2.0, "efic": 100.0 },
+    { "desc": "Planes de estudio con competencias e integración a estándares internacionales", "prog": 1.0, "ejec": 1.0, "efic": 100.0 },
+    { "desc": "Promover investigación multi, inter y transdisciplinar", "prog": 1.0, "ejec": 0.0, "efic": 0.0 },
+    { "desc": "Elaborar Plan de Estudios con nuevos enfoques educativos en materias electivas", "prog": 2.0, "ejec": 2.0, "efic": 100.0 },
+    { "desc": "Nº de estudiantes inscritos", "prog": 7710.0, "ejec": 7710.0, "efic": 100.0 },
+    { "desc": "Materias impartidas por semestre", "prog": 154.0, "ejec": 154.0, "efic": 100.0 },
+    { "desc": "Cursos de capacitación y actualización LASIN", "prog": 12.0, "ejec": 8.0, "efic": 66.67 }
+  ]
+};
+
+function renderEficaciaCards() {
+  const container = document.getElementById('eficaciaCardsContainer');
+  let html = '';
+  const years = ['2022', '2023', '2024', '2025'];
+  
+  years.forEach(year => {
+    const yearData = eficaciaData[year];
+    
+    let tableRows = '';
+    yearData.forEach(item => {
+      tableRows += `
+        <tr>
+          <td class="td-main" style="white-space:normal; font-size:0.85rem; line-height:1.4;">${item.desc}</td>
+          <td style="text-align:right;">${item.prog}</td>
+          <td style="text-align:right;">${item.ejec}</td>
+          <td style="text-align:right; font-weight:600; color:var(--accent);">${item.efic.toFixed(2)}%</td>
+        </tr>
+      `;
+    });
+
+    html += `
+      <div class="card" style="display:flex; flex-direction:column;">
+        <div class="card-title">Gestión ${year}</div>
+        
+        <div class="table-wrap" style="margin-bottom:1.5rem;">
+          <table class="table">
+            <thead>
+              <tr>
+                <th style="text-align:left;">Descripción</th>
+                <th style="text-align:right; width:80px;">Prog. (P)</th>
+                <th style="text-align:right; width:80px;">Ejec. (D)</th>
+                <th style="text-align:right; width:90px;">Eficacia</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${tableRows}
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="chart-card-sub" style="margin-bottom:1rem;">Gráfico de Eficacia (%) por Indicador</div>
+        <div class="chart-wrap" style="height:${Math.max(200, yearData.length * 40)}px; margin-top:auto;">
+          <canvas id="cEficacia${year}" role="img"></canvas>
+        </div>
+      </div>
+    `;
+  });
+  
+  container.innerHTML = html;
+  
+  // Render Charts
+  years.forEach(year => {
+    const yearData = eficaciaData[year];
+    const labels = yearData.map(item => item.desc.length > 35 ? item.desc.substring(0, 35) + '...' : item.desc);
+    
+    const ejecValues = yearData.map(item => item.efic);
+    const restValues = yearData.map(item => Math.max(0, 100 - item.efic));
+    
+    const bgColors = yearData.map(item => {
+      if (item.efic < 70) return '#f75a5a'; // Bajo (Rojo)
+      if (item.efic < 90) return '#f7b945'; // Medio (Amarillo)
+      return '#4f8ef7'; // Alto (Azul)
+    });
+
+    const bgColorsTrans = yearData.map(item => {
+      if (item.efic < 70) return 'rgba(247, 90, 90, 0.2)';
+      if (item.efic < 90) return 'rgba(247, 185, 69, 0.2)';
+      return 'rgba(79, 142, 247, 0.2)';
+    });
+    
+    new Chart(document.getElementById(`cEficacia${year}`).getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [
+          {
+            label: 'Ejecutado',
+            data: ejecValues,
+            backgroundColor: bgColors,
+            borderRadius: 4,
+            barPercentage: 0.7,
+            categoryPercentage: 0.8
+          },
+          {
+            label: 'Restante (Prog)',
+            data: restValues,
+            backgroundColor: bgColorsTrans,
+            borderRadius: 4,
+            barPercentage: 0.7,
+            categoryPercentage: 0.8
+          }
+        ]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true, maintainAspectRatio: false,
+        layout: { padding: { right: 55 } }, // Espacio para el porcentaje
+        plugins: { 
+          legend: { display: false },
+          tooltip: {
+            backgroundColor:'#1a2235', titleColor:'#e8edf5', bodyColor:'#8a9ab8', borderColor:'rgba(255,255,255,0.1)', borderWidth:1,
+            callbacks: {
+              title: (ctx) => yearData[ctx[0].dataIndex].desc,
+              label: (ctx) => {
+                if (ctx.datasetIndex === 0) return ` Eficacia: ${ctx.parsed.x.toFixed(2)}%`;
+                return null;
+              }
+            }
+          }
+        },
+        scales: {
+          x: { stacked: true, max: 100, display: false },
+          y: { stacked: true, grid:{display:false}, ticks: { font: { size: 11 }, color: 'rgba(255,255,255,0.7)' }, border: { display: false } }
+        }
+      },
+      plugins: [{
+        id: 'labelsOnRightAndInside',
+        afterDatasetsDraw(chart) {
+          const { ctx } = chart;
+          ctx.save();
+          ctx.textBaseline = 'middle';
+          
+          const metaEjec = chart.getDatasetMeta(0); // Solid
+          const metaRest = chart.getDatasetMeta(1); // Translucent
+          
+          metaEjec.data.forEach((bar, index) => {
+            const item = yearData[index];
+            const color = chart.data.datasets[0].backgroundColor[index];
+            
+            // 1. Draw Ejecutado value centered in solid bar
+            const solidWidth = bar.x - bar.base;
+            if (solidWidth > 25) {
+              ctx.font = 'bold 11px Inter, sans-serif';
+              ctx.fillStyle = 'rgba(255,255,255,0.9)';
+              ctx.textAlign = 'center';
+              ctx.fillText(item.ejec.toString(), bar.base + solidWidth / 2, bar.y);
+            }
+            
+            // 2. Draw Programado value inside translucent bar (right aligned)
+            const restBar = metaRest.data[index];
+            const restWidth = restBar.x - bar.x;
+            if (restWidth > 25) {
+              ctx.font = 'bold 11px Inter, sans-serif';
+              ctx.fillStyle = color; // match the text color to the main color for readability on light trans background
+              ctx.textAlign = 'right';
+              ctx.fillText(item.prog.toString(), restBar.x - 6, bar.y);
+            } else if (item.ejec === item.prog && solidWidth > 25) {
+               // Optional: if it's 100%, we might just show it once. It's already shown as Ejecutado.
+            }
+            
+            // 3. Draw Percentage to the right of the total bar
+            ctx.font = 'bold 12px Inter, sans-serif';
+            ctx.fillStyle = color;
+            ctx.textAlign = 'left';
+            ctx.fillText(`${item.efic.toFixed(2)}%`, restBar.x + 8, bar.y);
+          });
+          ctx.restore();
+        }
+      }]
+    });
+  });
+}
+
+let eficaciaBuilt = false;
+function buildEficaciaCharts() {
+  renderEficaciaCards();
+}
 
 // Init
 selectMethod('lineal');
