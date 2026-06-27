@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Justificación - Titulados 2021</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    
+    :root {
+      --bg: #0d1117;
+      --text: #c9d1d9;
+      --heading: #e6edf3;
+      --card-bg: rgba(22, 27, 34, 0.4);
+      --card-border: rgba(255, 255, 255, 0.05);
+      --accent-blue: #58a6ff;
+      --accent-green: #3fb950;
+      --accent-red: #f85149;
+      --accent-purple: #bc8cff;
+      --accent-yellow: #d29922;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+    
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4rem 2rem;
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(63, 185, 80, 0.04) 0%, transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(88, 166, 255, 0.04) 0%, transparent 50%);
+    }
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border-radius: 20px;
+      background: rgba(88, 166, 255, 0.1);
+      color: var(--accent-blue);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(88, 166, 255, 0.2);
+    }
+    
+    .badge-green { background: rgba(63, 185, 80, 0.1); color: var(--accent-green); border-color: rgba(63, 185, 80, 0.2); }
+
+    h1 {
+      color: var(--heading);
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      font-size: 1.25rem;
+      color: #8b949e;
+      margin-bottom: 3rem;
+    }
+
+    .intro-question {
+      font-size: 1.5rem;
+      color: var(--heading);
+      font-weight: 600;
+      margin-bottom: 2rem;
+      border-left: 4px solid var(--accent-green);
+      padding-left: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, currentColor, transparent);
+      opacity: 0.5;
+    }
+
+    .card-red { color: var(--accent-red); }
+    .card-red::before { background: linear-gradient(90deg, transparent, var(--accent-red), transparent); }
+    
+    .card-blue { color: var(--accent-blue); }
+    .card-blue::before { background: linear-gradient(90deg, transparent, var(--accent-blue), transparent); }
+    
+    .card-green { color: var(--accent-green); }
+    .card-green::before { background: linear-gradient(90deg, transparent, var(--accent-green), transparent); }
+
+    .card-purple { color: var(--accent-purple); }
+    .card-purple::before { background: linear-gradient(90deg, transparent, var(--accent-purple), transparent); }
+    
+    .card-yellow { color: var(--accent-yellow); }
+    .card-yellow::before { background: linear-gradient(90deg, transparent, var(--accent-yellow), transparent); }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      color: var(--text);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 0.75rem;
+    }
+
+    .solutions-section {
+      background: rgba(88, 166, 255, 0.03);
+      border: 1px solid rgba(88, 166, 255, 0.1);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-top: 2rem;
+    }
+
+    .solutions-section h2 {
+      color: var(--accent-blue);
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .solutions-list {
+      list-style-type: none;
+    }
+
+    .solutions-list li {
+      position: relative;
+      padding-left: 1.5rem;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .solutions-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent-blue);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 2rem;
+      padding: 0.75rem 1.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--heading);
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="badge badge-green">Gestión 2021</div>
+  <h1>Repunte Histórico de Titulados</h1>
+  <p class="subtitle">Análisis del incremento significativo en las graduaciones tras el cierre por pandemia.</p>
+  
+  <div class="intro-question">¿Por qué sucedió esto?</div>
+  
+  <div class="grid">
+    <div class="card card-purple">
+      <h3>1. El efecto embotellamiento</h3>
+      <p>Muchos estudiantes que tenían previsto graduarse en 2020 no pudieron hacerlo debido a la cuarentena rígida, el cierre de oficinas administrativas y la imposibilidad de realizar defensas presenciales. Cuando en 2021 se implementaron protocolos de bioseguridad, modalidades virtuales y semipresenciales, una gran masa de estudiantes que ya estaban "listos" pudieron finalmente realizar sus defensas de grado y trámites finales, acumulándose las graduaciones de dos periodos en un solo año.</p>
+    </div>
+    
+    <div class="card card-blue">
+      <h3>2. Digitalización de procesos administrativos</h3>
+      <p>Si en 2020 la burocracia se paralizó, en 2021 las universidades bolivianas (incluyendo la UMSA) se vieron obligadas a acelerar la digitalización de los trámites de titulación.</p>
+      <ul style="margin-left: 1.5rem; margin-bottom: 0.75rem; color: var(--text);">
+        <li>Se habilitaron las defensas de tesis por plataformas virtuales.</li>
+        <li>Se simplificaron o digitalizaron procesos de revisión de documentos que antes requerían presencia física constante.</li>
+      </ul>
+      <p>Esta modernización permitió que miles de estudiantes que habían terminado sus materias pudieran cerrar su ciclo académico sin tener que esperar a que el país volviera a la "normalidad" presencial completa.</p>
+    </div>
+    
+    <div class="card card-green">
+      <h3>3. Declaración del "Año por la Recuperación del Derecho a la Educación"</h3>
+      <p>El Gobierno boliviano declaró 2021 como el "Año por la Recuperación del Derecho a la Educación". Esto impulsó una política pública enfocada en evitar el abandono escolar y universitario, incentivando la continuidad académica. Muchas universidades recibieron directrices para flexibilizar sus calendarios y facilitar que los estudiantes en etapa final de carrera pudieran culminar sus requisitos de egreso.</p>
+    </div>
+    
+    <div class="card card-yellow">
+      <h3>4. Adaptación y "nueva normalidad"</h3>
+      <p>Para 2021, tanto docentes como estudiantes ya habían superado la curva de aprendizaje más difícil sobre el uso de tecnologías (Zoom, Moodle, plataformas de gestión académica). La incertidumbre inicial de 2020 dio paso a una estructura más clara: los estudiantes sabían qué esperar y las universidades tenían protocolos operativos definidos, lo que permitió que el flujo de graduados recuperara el ritmo perdido.</p>
+    </div>
+  </div>
+
+  <div class="solutions-section">
+    <h2>En resumen</h2>
+    <p style="color: var(--text); margin-bottom: 0.75rem;">El salto en 2021 no ocurrió necesariamente porque hubiera "más estudiantes que nunca", sino porque fue el año en que se liberó la presión contenida. Fue una combinación de:</p>
+    <ul class="solutions-list">
+      <li>Estudiantes que se graduaron "con retraso" (los que quedaron pendientes de 2020).</li>
+      <li>La cohorte normal de 2021 que logró adaptarse a la modalidad virtual/híbrida.</li>
+    </ul>
+  </div>
+
+  <a href="index.html" class="back-btn">Volver al Dashboard</a>
+</div>
+</body>
+</html>

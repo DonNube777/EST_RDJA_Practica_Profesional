@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Justificación - Gestión 2020-S1</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    
+    :root {
+      --bg: #0d1117;
+      --text: #c9d1d9;
+      --heading: #e6edf3;
+      --card-bg: rgba(22, 27, 34, 0.4);
+      --card-border: rgba(255, 255, 255, 0.05);
+      --accent-blue: #58a6ff;
+      --accent-green: #3fb950;
+      --accent-red: #f85149;
+      --accent-purple: #bc8cff;
+      --accent-yellow: #d29922;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+    
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4rem 2rem;
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(88, 166, 255, 0.04) 0%, transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(188, 140, 255, 0.04) 0%, transparent 50%);
+    }
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border-radius: 20px;
+      background: rgba(88, 166, 255, 0.1);
+      color: var(--accent-blue);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(88, 166, 255, 0.2);
+    }
+    
+    .badge-red { background: rgba(248, 81, 73, 0.1); color: var(--accent-red); border-color: rgba(248, 81, 73, 0.2); }
+    .badge-green { background: rgba(63, 185, 80, 0.1); color: var(--accent-green); border-color: rgba(63, 185, 80, 0.2); }
+
+    h1 {
+      color: var(--heading);
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      font-size: 1.25rem;
+      color: #8b949e;
+      margin-bottom: 3rem;
+    }
+
+    .intro-question {
+      font-size: 1.5rem;
+      color: var(--heading);
+      font-weight: 600;
+      margin-bottom: 2rem;
+      border-left: 4px solid var(--accent-blue);
+      padding-left: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, currentColor, transparent);
+      opacity: 0.5;
+    }
+
+    .card-red { color: var(--accent-red); }
+    .card-red::before { background: linear-gradient(90deg, transparent, var(--accent-red), transparent); }
+    
+    .card-blue { color: var(--accent-blue); }
+    .card-blue::before { background: linear-gradient(90deg, transparent, var(--accent-blue), transparent); }
+    
+    .card-green { color: var(--accent-green); }
+    .card-green::before { background: linear-gradient(90deg, transparent, var(--accent-green), transparent); }
+    
+    .card-purple { color: var(--accent-purple); }
+    .card-purple::before { background: linear-gradient(90deg, transparent, var(--accent-purple), transparent); }
+    
+    .card-yellow { color: var(--accent-yellow); }
+    .card-yellow::before { background: linear-gradient(90deg, transparent, var(--accent-yellow), transparent); }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      color: var(--text);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .solutions-section {
+      background: rgba(88, 166, 255, 0.03);
+      border: 1px solid rgba(88, 166, 255, 0.1);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-top: 2rem;
+    }
+
+    .solutions-section h2 {
+      color: var(--accent-blue);
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .solutions-list {
+      list-style-type: none;
+    }
+
+    .solutions-list li {
+      position: relative;
+      padding-left: 1.5rem;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .solutions-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent-blue);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 3rem;
+      padding: 0.75rem 1.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--heading);
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="badge badge-green">Gestión 2020-S1</div>
+  <h1>Incremento de aprobados</h1>
+  <p class="subtitle">Análisis del aumento repentino en la tasa de aprobación semestral.</p>
+  
+  <div class="intro-question">¿Por qué sucedió esto?</div>
+  
+  <div class="grid">
+    <div class="card card-red">
+      <h3>Pandemia</h3>
+      <p>Crisis sanitaria global que obligó a suspender las clases presenciales y modificar el calendario académico de forma imprevista.</p>
+    </div>
+    <div class="card card-purple">
+      <h3>Virtualidad forzada</h3>
+      <p>Transición abrupta hacia plataformas de educación a distancia sin preparación previa para docentes ni estudiantes.</p>
+    </div>
+    <div class="card card-yellow">
+      <h3>Falta de control docente</h3>
+      <p>Dificultades en la supervisión de evaluaciones y seguimiento al rendimiento real del estudiante en un entorno remoto.</p>
+    </div>
+    <div class="card card-blue">
+      <h3>Sin capacitaciones para los docentes</h3>
+      <p>La inmersión repentina en la modalidad virtual expuso la brecha digital en el cuerpo docente. Al no existir una inducción pedagógica previa sobre entornos virtuales, muchos trasladaron la rigidez del aula física a plataformas improvisadas, perdiendo el control de la evaluación y facilitando la aprobación masiva.</p>
+    </div>
+    <div class="card card-green">
+      <h3>Vulnerabilidades del sistema</h3>
+      <p>Facilidad para hacer trampa al rendir exámenes sin supervisión presencial. Los estudiantes aprovecharon la virtualidad para comunicarse libremente con sus compañeros durante las evaluaciones, además de tener acceso irrestricto a internet y a herramientas de inteligencia artificial para resolver las pruebas.</p>
+    </div>
+  </div>
+
+  <div class="solutions-section">
+    <h2>Soluciones y Acciones Tomadas</h2>
+    <ul class="solutions-list">
+      <li>Dotación de recursos digitales por parte de la UMSA.</li>
+      <li>Capacitaciones intensivas para docentes y estudiantes en herramientas de educación virtual.</li>
+    </ul>
+  </div>
+
+  <a href="index.html" class="back-btn">Volver al Dashboard</a>
+</div>
+</body>
+</html>

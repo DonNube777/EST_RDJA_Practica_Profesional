@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Justificación - Titulados 2020</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    
+    :root {
+      --bg: #0d1117;
+      --text: #c9d1d9;
+      --heading: #e6edf3;
+      --card-bg: rgba(22, 27, 34, 0.4);
+      --card-border: rgba(255, 255, 255, 0.05);
+      --accent-blue: #58a6ff;
+      --accent-green: #3fb950;
+      --accent-red: #f85149;
+      --accent-purple: #bc8cff;
+      --accent-yellow: #d29922;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+    
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4rem 2rem;
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(248, 81, 73, 0.04) 0%, transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(210, 153, 34, 0.04) 0%, transparent 50%);
+    }
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border-radius: 20px;
+      background: rgba(88, 166, 255, 0.1);
+      color: var(--accent-blue);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(88, 166, 255, 0.2);
+    }
+    
+    .badge-red { background: rgba(248, 81, 73, 0.1); color: var(--accent-red); border-color: rgba(248, 81, 73, 0.2); }
+
+    h1 {
+      color: var(--heading);
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      font-size: 1.25rem;
+      color: #8b949e;
+      margin-bottom: 3rem;
+    }
+
+    .intro-question {
+      font-size: 1.5rem;
+      color: var(--heading);
+      font-weight: 600;
+      margin-bottom: 2rem;
+      border-left: 4px solid var(--accent-red);
+      padding-left: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, currentColor, transparent);
+      opacity: 0.5;
+    }
+
+    .card-red { color: var(--accent-red); }
+    .card-red::before { background: linear-gradient(90deg, transparent, var(--accent-red), transparent); }
+    
+    .card-blue { color: var(--accent-blue); }
+    .card-blue::before { background: linear-gradient(90deg, transparent, var(--accent-blue), transparent); }
+    
+    .card-yellow { color: var(--accent-yellow); }
+    .card-yellow::before { background: linear-gradient(90deg, transparent, var(--accent-yellow), transparent); }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      color: var(--text);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 0.75rem;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 1rem;
+      padding: 0.75rem 1.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--heading);
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="badge badge-red">Gestión 2020</div>
+  <h1>Caída de Titulados</h1>
+  <p class="subtitle">Análisis de la reducción drástica en el número de titulados universitarios.</p>
+  
+  <div class="intro-question">¿Por qué sucedió esto?</div>
+  
+  <div class="grid">
+    <div class="card card-red">
+      <h3>1. Interrupción de procesos administrativos y de defensa</h3>
+      <p>La obtención de un título universitario en Bolivia suele requerir trámites presenciales complejos, que incluyen:</p>
+      <ul style="margin-left: 1.5rem; margin-bottom: 0.75rem; color: var(--text);">
+        <li><strong>Trámites de egreso:</strong> Legalización de documentos, firmas de actas y gestión de certificados que requieren presencialidad.</li>
+        <li><strong>Defensas de grado:</strong> Muchas modalidades de titulación (tesis, proyectos de grado, examen de grado) estaban diseñadas para ser presenciales.</li>
+      </ul>
+      <p>El cierre de universidades y la suspensión de actividades administrativas congelaron estos procesos durante varios meses, impidiendo que los estudiantes que ya habían concluido su plan de estudios pudieran concluir su titulación.</p>
+    </div>
+    
+    <div class="card card-yellow">
+      <h3>2. Brecha digital y desigualdades socioeconómicas</h3>
+      <p>La transición forzada a la educación virtual dejó a muchos estudiantes fuera del sistema, lo que retrasó su avance académico:</p>
+      <ul style="margin-left: 1.5rem; margin-bottom: 0.75rem; color: var(--text);">
+        <li><strong>Privación tecnológica:</strong> Muchas familias no contaban con dispositivos adecuados o conexión estable a internet, lo que dificultó la continuidad de los estudios.</li>
+        <li><strong>Dificultad de adaptación:</strong> Tanto docentes como estudiantes tuvieron que adaptarse de un día para otro a entornos digitales sin contar con la formación o herramientas necesarias, provocando un aumento en las tasas de reprobación o abandono temporal.</li>
+      </ul>
+    </div>
+    
+    <div class="card card-blue">
+      <h3>3. Crisis económica y presión laboral</h3>
+      <p>La pandemia desencadenó una profunda crisis económica en Bolivia, impactando directamente en la capacidad de los estudiantes para mantenerse en la universidad:</p>
+      <ul style="margin-left: 1.5rem; margin-bottom: 0.75rem; color: var(--text);">
+        <li><strong>Dependencia económica:</strong> Un porcentaje muy alto de estudiantes universitarios depende económicamente de sus padres o de trabajos propios para costear sus estudios.</li>
+      </ul>
+      <p>El cierre de empresas y la pérdida masiva de empleos en 2020 obligaron a muchos estudiantes a priorizar la supervivencia o la búsqueda de ingresos sobre el pago de matrículas o la dedicación exclusiva a la tesis.</p>
+    </div>
+  </div>
+
+  <a href="index.html" class="back-btn">Volver al Dashboard</a>
+</div>
+</body>
+</html>
